@@ -1,14 +1,17 @@
 ---
 title: "Audio & Transcription"
-description: "Transcribe spoken audio to text using Whisper-1 and Whisper Large models."
+description: "Transcribe spoken audio files into text through the /v1/audio/transcriptions endpoint."
 icon: "mic"
 related:
+  - /en/gateway/capabilities/text-to-speech
   - /en/gateway/chat-completions
   - /en/gateway/models
   - /en/gateway/operations/files
 ---
 
-The `/v1/audio/transcriptions` endpoint provides full OpenAI Audio API parity for multilingual speech-to-text processing.
+import ModelsAudioTable from '/snippets/models-audio-table.mdx';
+
+[`POST /v1/audio/transcriptions`](/api-reference/audio/transcription) transcribes spoken audio into multilingual text using the OpenAI Audio API schema. To generate speech from text, use [`POST /v1/audio/speech`](/api-reference/audio/create-speech).
 
 <CodeGroup>
 
@@ -18,15 +21,15 @@ import os
 
 client = OpenAI(
     base_url="https://api.neosantara.xyz/v1",
-    api_key=os.environ["NEOSANTARA_API_KEY"]
+    api_key=os.environ["NEOSANTARA_API_KEY"],
 )
 
-with open("recording.mp3", "rb") as audio_file:
+with open("meeting-notes.mp3", "rb") as audio_file:
     transcription = client.audio.transcriptions.create(
         model="whisper-large-v3-turbo",
         file=audio_file,
         language="en",
-        response_format="json"
+        response_format="json",
     )
 
 print(transcription.text)
@@ -35,25 +38,30 @@ print(transcription.text)
 ```bash cURL icon="terminal"
 curl -X POST https://api.neosantara.xyz/v1/audio/transcriptions \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
-  -F file="@recording.mp3" \
+  -F file="@meeting-notes.mp3" \
   -F model="whisper-large-v3-turbo" \
   -F language="en"
 ```
 
 </CodeGroup>
 
-## Transcription Parameters
+## Transcription parameters
+
+See the full response schema in the [`POST /v1/audio/transcriptions` API Reference](/api-reference/audio/transcription).
 
 | Parameter | Type | Required | Description |
 | :-- | :-- | :-- | :-- |
-| `file` | `binary` | Yes | Audio file payload sent as multipart/form-data. |
-| `model` | `string` | Yes | `whisper-large-v3-turbo` or `whisper-1`. |
-| `language` | `string` | Optional | ISO-639-1 language code (e.g., `id`, `en`). |
-| `prompt` | `string` | Optional | Contextual vocabulary or domain glossary hint. |
-| `response_format` | `string` | Optional | Output representation: `json`, `text`, or `verbose_json`. |
-| `temperature` | `number` | Optional | Sampling temperature between `0` and `1`. Default `0`. |
+| `file` | `binary` | Yes | Audio file sent as `multipart/form-data`. |
+| `model` | `string` | Yes | Transcription model ID (`whisper-large-v3-turbo`, `whisper-large-v3`, or `mistral-voxtral-mini`). |
+| `language` | `string` | Optional | ISO-639-1 language code (for example, `id` or `en`). |
+| `prompt` | `string` | Optional | Vocabulary or domain glossary hint. |
+| `response_format` | `string` | Optional | Output format: `json`, `text`, or `verbose_json`. |
+| `temperature` | `number` | Optional | Sampling temperature between `0` and `1` (default `0`). |
 
-## Supported Formats
+## Supported formats
 
-- Audio containers: `mp3`, `mp4`, `m4a`, `wav`, `webm`, `ogg`, `flac`.
-- Standard upload ceiling: 25 MB per request.
+Neosantara accepts `mp3`, `mp4`, `m4a`, `wav`, `webm`, `ogg`, and `flac` audio files up to 25 MB per request.
+
+## Available audio transcription models
+
+<ModelsAudioTable />

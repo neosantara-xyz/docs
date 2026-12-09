@@ -1,0 +1,161 @@
+---
+title: "Editing Gambar"
+description: "Edit gambar, inpainting dengan mask, dan gabungkan beberapa gambar referensi lewat /v1/images/edits."
+icon: "wand-magic-sparkles"
+related:
+  - /id/gateway/capabilities/image-generation
+  - /id/gateway/chat-completions/vision
+  - /id/gateway/models
+---
+
+import ModelsImageEditTable from '/snippets/models-image-edit-table.mdx';
+
+Endpoint [`POST /v1/images/edits`](/api-reference/images/create-image-edit) menerima hingga 10 gambar sumber untuk editing, inpainting dengan mask transparan, atau komposisi multi-gambar. Neosantara mendukung dua format request: `multipart/form-data` (OpenAI SDK) dan `application/json` (`images: [{ image_url }]`).
+
+<CodeGroup>
+
+```python Python (Single Image) icon="python"
+import base64
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.neosantara.xyz/v1",
+    api_key=os.environ["NEOSANTARA_API_KEY"],
+)
+
+with open("produk.png", "rb") as img:
+    response = client.images.edit(
+        model="muse-image-1.0",
+        image=img,
+        prompt="Ganti latar belakang menjadi meja kayu polos dengan cahaya jendela pagi dari kiri.",
+        size="1024x1024",
+    )
+
+with open("edited.png", "wb") as out:
+    out.write(base64.b64decode(response.data[0].b64_json))
+```
+
+```python Python (Inpainting + Mask) icon="python"
+import base64
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.neosantara.xyz/v1",
+    api_key=os.environ["NEOSANTARA_API_KEY"],
+)
+
+with open("ruangan.png", "rb") as img, open("mask-dinding.png", "rb") as mask:
+    response = client.images.edit(
+        model="gpt-image-2",
+        image=img,
+        mask=mask,
+        prompt="Ganti area dinding transparan pada mask dengan rak buku kayu jati.",
+        size="1024x1024",
+    )
+
+with open("ruangan-edited.png", "wb") as out:
+    out.write(base64.b64decode(response.data[0].b64_json))
+```
+
+```javascript Node.js (Multi-Image) icon="js"
+import fs from "fs";
+import OpenAI, { toFile } from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://api.neosantara.xyz/v1",
+  apiKey: process.env.NEOSANTARA_API_KEY,
+});
+
+const response = await client.images.edit({
+  model: "gemini-3.1-flash-image",
+  image: [
+    await toFile(fs.createReadStream("subjek.png"), "subjek.png", { type: "image/png" }),
+    await toFile(fs.createReadStream("referensi-gaya.jpg"), "referensi-gaya.jpg", { type: "image/jpeg" }),
+  ],
+  prompt: "Ambil subjek dari gambar pertama lalu terapkan pencahayaan dari gambar kedua.",
+  size: "1024x1024",
+});
+
+const buf = Buffer.from(response.data[0].b64_json, "base64");
+await fs.promises.writeFile("edited.png", buf);
+```
+
+```bash cURL (JSON image_url) icon="terminal"
+curl -X POST https://api.neosantara.xyz/v1/images/edits \
+  -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "muse-image-1.0",
+    "prompt": "Tambahkan pantulan matahari sore di kaca jendela gedung.",
+    "images": [
+      { "image_url": "https://example.com/gedung.png" }
+    ],
+    "size": "1024x1024",
+    "response_format": "b64_json"
+  }'
+```
+
+</CodeGroup>
+
+## Contoh respons
+
+```json
+{
+  "id": "img-9f3a2c8b4e1d7a6051c29b3e",
+  "object": "image",
+  "created": 1765270800,
+  "model": "muse-image-1.0",
+  "data": [
+    {
+      "b64_json": "iVBORw0KGgoAAAANSUhEUgAA..."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 18,
+    "completion_tokens": 200,
+    "total_tokens": 218
+  }
+}
+```
+
+## Parameter permintaan
+
+Lihat kontrak skema lengkapnya di [Referensi API `POST /v1/images/edits`](/api-reference/images/create-image-edit).
+
+| Parameter | Tipe | Wajib | Keterangan |
+| :-- | :-- | :-- | :-- |
+| `model` | `string` | Ya | ID model dengan kapabilitas `image_editing` (`muse-image-1.0`, `gemini-3.1-flash-image`, `gpt-image-2`, `grok-imagine-image`, `grok-imagine-image-2.0`, `agnes-image-2.5-flash`) atau alias berprefiks (`meta/muse-image-1.0`, `google/gemini-3.1-flash-image`, `openai/gpt-image-2`). |
+| `prompt` | `string` | Ya | Instruksi perubahan gambar (maksimal 32.000 karakter). |
+| `image` / `image[]` | `file` (multipart) | Ya (multipart) | 1 sampai 10 gambar sumber (`png`, `jpeg`, `webp`). Batas total payload 25 MB. |
+| `images` | `array` (JSON) | Ya (JSON) | Array berisi 1 sampai 10 objek `{ "image_url": "https://..." }` atau data URI `data:image/...;base64,...`. |
+| `mask` | `file` / `object` | Opsional | PNG dengan area transparan (alpha `0`) sebagai penanda area edit (maksimal 4 MB). |
+| `size` | `string` | Opsional | Dimensi output (`1024x1024`, `2048x2048`, atau `auto`). |
+| `n` | `integer` | Opsional | Jumlah gambar hasil (`1` sampai `10`, default `1`). |
+| `quality` | `string` | Opsional | Tingkat kualitas output (`auto`, `low`, `medium`, `high`, `standard`, `hd`). |
+| `background` | `string` | Opsional | Mode latar belakang untuk model yang mendukung (`transparent`, `opaque`, `auto`). |
+| `output_format` | `string` | Opsional | Format file output (`png`, `jpeg`, `webp`). |
+| `response_format` | `string` | Opsional | `"b64_json"` (default, base64 mentah tanpa prefix `data:`) atau `"url"` (tautan sementara `/share/generated/...` yang aktif 5 menit). |
+
+## Perilaku per provider
+
+| Model / Provider | Dukungan `mask` | Harga per gambar | Akses tier |
+| :-- | :-- | :-- | :-- |
+| `muse-image-1.0` (Meta) | Native | Tetap (`$0.01`) | PAYG (wajib saldo) |
+| `gemini-3.1-flash-image` (Google) | Guided mask part | Bertingkat (`$0.045`–`$0.151` sesuai dimensi hasil) | PAYG (wajib saldo) |
+| `gpt-image-2` (OpenAI) | Native | Tetap (`$0.04`) | PAYG (wajib saldo) |
+| `grok-imagine-image` / `2.0` (xAI) | Native | `$0.02` / bertingkat `$0.06`–`$0.08` | PAYG (wajib saldo) |
+| `agnes-image-2.5-flash` / `2.0` / `2.1` (Agnes AI) | Native | Gratis (`$0`) | Free (dengan watermark) dan PAYG |
+
+## Reservasi, validasi file, dan billing
+
+<Tip>
+Pada model berharga bertingkat menurut resolusi seperti `gemini-3.1-flash-image` atau `grok-imagine-image-2.0`, kirim parameter `size` secara eksplisit (misalnya `"1024x1024"`). Jika `size` kosong atau `"auto"`, Neosantara menahan reservasi di tier resolusi tertinggi lalu mengembalikan selisihnya setelah dimensi gambar hasil diukur.
+</Tip>
+
+Neosantara membatasi ukuran request maksimal 25 MB (hingga 10 gambar) dan memeriksa header biner setiap file sebelum meneruskannya ke upstream. Pada mode JSON, Neosantara memvalidasi DNS setiap URL eksternal agar tidak mengarah ke IP privat atau loopback.
+
+## Model editing gambar yang tersedia
+
+<ModelsImageEditTable />

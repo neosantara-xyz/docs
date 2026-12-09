@@ -1,14 +1,17 @@
 ---
 title: "Audio & Transkripsi"
-description: "Transkripsi file suara menjadi teks menggunakan model Whisper-1 dan Whisper Large."
+description: "Transkripsi file suara menjadi teks lewat endpoint /v1/audio/transcriptions."
 icon: "mic"
 related:
+  - /id/gateway/capabilities/text-to-speech
   - /id/gateway/chat-completions
   - /id/gateway/models
   - /id/gateway/operations/files
 ---
 
-Endpoint `/v1/audio/transcriptions` menyediakan paritas penuh dengan format OpenAI Audio API untuk transkripsi audio multibahasa.
+import ModelsAudioTable from '/snippets/models-audio-table.mdx';
+
+Endpoint [`POST /v1/audio/transcriptions`](/api-reference/audio/transcription) mengubah file suara menjadi teks multibahasa dengan skema OpenAI Audio API. Untuk sintesis teks menjadi suara, gunakan [`POST /v1/audio/speech`](/api-reference/audio/create-speech).
 
 <CodeGroup>
 
@@ -18,15 +21,15 @@ import os
 
 client = OpenAI(
     base_url="https://api.neosantara.xyz/v1",
-    api_key=os.environ["NEOSANTARA_API_KEY"]
+    api_key=os.environ["NEOSANTARA_API_KEY"],
 )
 
-with open("rekaman.mp3", "rb") as audio_file:
+with open("rekaman-rapat.mp3", "rb") as audio_file:
     transcription = client.audio.transcriptions.create(
         model="whisper-large-v3-turbo",
         file=audio_file,
         language="id",
-        response_format="json"
+        response_format="json",
     )
 
 print(transcription.text)
@@ -35,25 +38,30 @@ print(transcription.text)
 ```bash cURL icon="terminal"
 curl -X POST https://api.neosantara.xyz/v1/audio/transcriptions \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
-  -F file="@rekaman.mp3" \
+  -F file="@rekaman-rapat.mp3" \
   -F model="whisper-large-v3-turbo" \
   -F language="id"
 ```
 
 </CodeGroup>
 
-## Parameter Transkripsi
+## Parameter transkripsi
+
+Lihat kontrak respons lengkap di [Referensi API `POST /v1/audio/transcriptions`](/api-reference/audio/transcription).
 
 | Parameter | Tipe | Wajib | Keterangan |
 | :-- | :-- | :-- | :-- |
-| `file` | `binary` | Ya | File audio dalam format multipart/form-data. |
-| `model` | `string` | Ya | `whisper-large-v3-turbo` atau `whisper-1`. |
-| `language` | `string` | Opsional | Kode bahasa ISO-639-1 (contoh: `id` untuk Bahasa Indonesia, `en` untuk Inggris). |
-| `prompt` | `string` | Opsional | Petunjuk konteks atau ejaan istilah khusus (glossary). |
+| `file` | `binary` | Ya | File audio dalam format `multipart/form-data`. |
+| `model` | `string` | Ya | ID model transkripsi (`whisper-large-v3-turbo`, `whisper-large-v3`, atau `mistral-voxtral-mini`). |
+| `language` | `string` | Opsional | Kode bahasa ISO-639-1 (misalnya `id` untuk Bahasa Indonesia, `en` untuk Bahasa Inggris). |
+| `prompt` | `string` | Opsional | Petunjuk konteks atau ejaan istilah khusus. |
 | `response_format` | `string` | Opsional | Format respons: `json`, `text`, atau `verbose_json`. |
-| `temperature` | `number` | Opsional | Nilai sampling antara `0` dan `1`. Default `0`. |
+| `temperature` | `number` | Opsional | Nilai sampling antara `0` dan `1` (default `0`). |
 
-## Format Berkas yang Didukung
+## Format file yang didukung
 
-- Audio: `mp3`, `mp4`, `m4a`, `wav`, `webm`, `ogg`, `flac`.
-- Ukuran berkas maksimum standar: 25 MB per permintaan.
+Neosantara menerima audio berformat `mp3`, `mp4`, `m4a`, `wav`, `webm`, `ogg`, dan `flac` dengan ukuran maksimal 25 MB per request.
+
+## Model transkripsi audio yang tersedia
+
+<ModelsAudioTable />

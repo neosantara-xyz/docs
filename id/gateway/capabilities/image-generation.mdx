@@ -1,8 +1,9 @@
 ---
 title: "Generasi Gambar"
-description: "Sintesis gambar berkualitas tinggi dari deskripsi teks via /v1/images/generations."
+description: "Buat gambar dari prompt teks melalui endpoint /v1/images/generations."
 icon: "image"
 related:
+  - /id/gateway/capabilities/image-editing
   - /id/gateway/capabilities/video-generation
   - /id/gateway/chat-completions/vision
   - /id/gateway/models
@@ -10,7 +11,7 @@ related:
 
 import ModelsImageTable from '/snippets/models-image-table.mdx';
 
-Endpoint `/v1/images/generations` menyediakan paritas penuh dengan OpenAI Images API untuk menghasilkan gambar dari prompt teks.
+Endpoint [`POST /v1/images/generations`](/api-reference/images/create-image) membuat gambar dari prompt teks menggunakan skema OpenAI Images API.
 
 <CodeGroup>
 
@@ -24,7 +25,7 @@ client = OpenAI(
 )
 
 response = client.images.generate(
-    model="imagen-4.0-fast",
+    model="muse-image-1.0",
     prompt="Pemandangan sawah terasering di Ubud Bali saat matahari terbit, fotorealistik.",
     size="1024x1024",
     n=1
@@ -43,7 +44,7 @@ const client = new OpenAI({
 });
 
 const response = await client.images.generate({
-  model: "imagen-4.0-fast",
+  model: "muse-image-1.0",
   prompt: "Pemandangan sawah terasering di Ubud Bali saat matahari terbit, fotorealistik.",
   size: "1024x1024",
   n: 1,
@@ -57,7 +58,7 @@ curl -X POST https://api.neosantara.xyz/v1/images/generations \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "imagen-4.0-fast",
+    "model": "muse-image-1.0",
     "prompt": "Pemandangan sawah terasering di Ubud Bali.",
     "size": "1024x1024",
     "n": 1
@@ -66,49 +67,73 @@ curl -X POST https://api.neosantara.xyz/v1/images/generations \
 
 </CodeGroup>
 
-## Parameter Permintaan
+## Contoh respons
+
+```json
+{
+  "id": "img-4a7c8d1e2b9f6a03e5c17d42",
+  "object": "image",
+  "created": 1765270800,
+  "model": "muse-image-1.0",
+  "data": [
+    {
+      "url": "https://api.neosantara.xyz/share/generated/c8e1f0a2b4d6..."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 14,
+    "completion_tokens": 100,
+    "total_tokens": 114
+  }
+}
+```
+
+## Parameter permintaan
+
+Lihat kontrak respons lengkap di [Referensi API `POST /v1/images/generations`](/api-reference/images/create-image).
 
 | Parameter | Tipe | Wajib | Keterangan |
 | :-- | :-- | :-- | :-- |
 | `prompt` | `string` | Ya | Deskripsi teks visual gambar yang ingin dibuat. |
-| `model` | `string` | Ya | Pengidentifikasi model (contoh: `imagen-4.0-fast`, `titan-image-g1`). |
+| `model` | `string` | Ya | ID model (contoh: `muse-image-1.0`, `gemini-3.1-flash-image`, `gpt-image-2`, `agnes-image-2.5-flash`). |
 | `size` | `string` | Opsional | Dimensi gambar (contoh: `1024x1024`, `512x512`). Default `1024x1024`. |
 | `n` | `integer` | Opsional | Jumlah variasi gambar yang dihasilkan (1 sampai 4). Default `1`. |
-| `response_format` | `string` | Opsional | Format keluaran: `"url"` atau `"b64_json"`. Default `"url"`. |
+| `response_format` | `string` | Opsional | Format output: `"url"` (link sementara 5 menit) atau `"b64_json"` (raw base64 standar OpenAI SDK). Default `"url"`. |
 
-## Arsitektur Teknis & Caching
+## Caching, keamanan, dan billing
 
-- **Sinkron vs Asinkron**: Endpoint standar `/v1/images/generations` dirancang untuk integrasi langsung waktu nyata. Untuk proses batch atau model resolusi tinggi, gunakan [Responses API](/id/gateway/responses-api) dengan parameter `background: true` untuk menghindari HTTP timeout.
-- **CDN Ephemeral & TTL Caching**: Gambar yang dihasilkan disajikan melalui CDN berkecepatan tinggi dengan URL bertanda tangan sementara. Tautan berlaku selama **5 menit** (TTL). Unduh gambar ke storage permanen (S3/GCS/R2) jika membutuhkan retensi jangka panjang.
-- **Perlindungan SSRF**: Saat menyediakan URL gambar input untuk tugas manipulasi/inpainting, gateway memvalidasi rentang IP publik dan memblokir alamat loopback serta jaringan privat untuk mencegah *Server-Side Request Forgery* (SSRF).
-- **Penagihan Rupiah**: Biaya generasi gambar dihitung per unit gambar yang berhasil dibuat (_per-image pricing_), bukan berdasarkan token. Biaya langsung didebet dari saldo deposit Rupiah Anda.
+Endpoint [`POST /v1/images/generations`](/api-reference/images/create-image) berjalan sinkron. Untuk job latar belakang atau generasi berdurasi panjang, gunakan [Responses API](/id/gateway/responses-api) dengan `background: true`.
 
-## Galeri Hasil Gambar
+Saat memakai `response_format: "url"`, Neosantara menyajikan gambar lewat tautan sementara yang aktif selama 5 menit. Simpan hasilnya ke object storage Anda (S3, GCS, atau R2) jika perlu retensi lebih lama. Untuk editing atau inpainting gambar yang sudah ada, gunakan [`POST /v1/images/edits`](/api-reference/images/create-image-edit).
 
-Berikut contoh output visual yang dihasilkan melalui Neosantara API:
+Biaya dihitung per gambar yang berhasil dikirim (per-image pricing) dan dipotong dari saldo deposit Rupiah Anda. Model gratis (`agnes-image-*`) bisa dipakai di tier Free dengan watermark Neosantara, sedangkan model berbayar memerlukan saldo PAYG aktif.
 
-### Generasi Cepat (Fast Inference)
-**Model**: `imagen-4.0-fast`
+## Galeri hasil gambar
+
+Beberapa contoh output arsip dari Neosantara API (untuk integrasi baru, gunakan model aktif seperti `muse-image-1.0`, `gemini-3.1-flash-image`, atau `gpt-image-2`):
+
+### Generasi cepat (arsip)
+Model arsip: `imagen-4.0-fast` (deprecated — gunakan `muse-image-1.0` atau `gemini-3.1-flash-image`)
 
 <Frame caption="Prompt: 'Lukisan digital laboratorium berteknologi tinggi di Jakarta, pencahayaan neon, desain futuristik, sangat detail.'">
   <img src="/images/showcase-imagen.png" alt="Hasil generasi gambar Imagen 4.0 Fast" />
 </Frame>
 
-### Artistik & Fantasi
+### Artistik dan fantasi
 **Model**: `sdxl-lightning`
 
 <Frame caption="Prompt: 'Candi megah di atas awan, pencahayaan etereal, gaya seni fantasi, resolusi tinggi.'">
   <img src="/images/showcase-artistic.png" alt="Hasil generasi gambar artistik SDXL Lightning" />
 </Frame>
 
-### Fotografi Realistis
-**Model**: `titan-image-g1`
+### Fotografi realistis (arsip)
+Model arsip: `titan-image-g1` (deprecated — gunakan `muse-image-1.0` atau `gpt-image-2`)
 
 <Frame caption="Prompt: 'Foto realistis detail tinggi penari tradisional Bali saat malam hari, pencahayaan panggung dramatis.'">
   <img src="/images/showcase-titan-base.png" alt="Hasil fotografi realistis Titan Image G1" />
 </Frame>
 
-### Transformasi Gambar (Image-to-Image)
+### Transformasi gambar (image-to-image)
 **Model**: `stable-diffusion-v1-5-img2img`
 
 Mengubah gambar referensi ke gaya visual baru dengan tetap mempertahankan komposisi dasarnya.
@@ -122,6 +147,6 @@ Mengubah gambar referensi ke gaya visual baru dengan tetap mempertahankan kompos
   </Card>
 </CardGroup>
 
-## Model Generasi Gambar yang Tersedia
+## Model generasi gambar yang tersedia
 
 <ModelsImageTable />

@@ -1,0 +1,107 @@
+---
+title: "Text-to-Speech (TTS)"
+description: "Convert text into binary speech audio through the /v1/audio/speech endpoint."
+icon: "volume-high"
+related:
+  - /en/gateway/capabilities/audio
+  - /en/gateway/models
+  - /en/gateway/operations/files
+---
+
+import ModelsTtsTable from '/snippets/models-tts-table.mdx';
+
+[`POST /v1/audio/speech`](/api-reference/audio/create-speech) accepts up to 4,096 characters of text and returns binary audio in `mp3`, `wav`, `opus`, `flac`, `aac`, or `pcm`. It matches the OpenAI Audio Speech API schema so existing OpenAI SDK code works directly.
+
+<CodeGroup>
+
+```python Python (OpenAI SDK) icon="python"
+from openai import OpenAI
+import os
+
+client = OpenAI(
+    base_url="https://api.neosantara.xyz/v1",
+    api_key=os.environ["NEOSANTARA_API_KEY"],
+)
+
+with client.audio.speech.with_streaming_response.create(
+    model="s3-pro-free",
+    voice="alloy",
+    input="Order 482 is ready for courier pickup at our Kemang store. Estimated arrival is fifteen minutes.",
+    response_format="mp3",
+) as response:
+    response.stream_to_file("order-alert.mp3")
+```
+
+```javascript Node.js (OpenAI SDK) icon="js"
+import fs from "fs";
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://api.neosantara.xyz/v1",
+  apiKey: process.env.NEOSANTARA_API_KEY,
+});
+
+const response = await client.audio.speech.create({
+  model: "gemini-3.8-flash-lite-tts",
+  voice: "nova",
+  input: "Order 482 is ready for courier pickup at our Kemang store. Estimated arrival is fifteen minutes.",
+  response_format: "mp3",
+});
+
+const buffer = Buffer.from(await response.arrayBuffer());
+await fs.promises.writeFile("order-alert.mp3", buffer);
+```
+
+```bash cURL icon="terminal"
+curl -X POST https://api.neosantara.xyz/v1/audio/speech \
+  -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "s3-pro-free",
+    "voice": "alloy",
+    "input": "Order 482 is ready for courier pickup at our Kemang store. Estimated arrival is fifteen minutes.",
+    "response_format": "mp3"
+  }' \
+  --output order-alert.mp3
+```
+
+</CodeGroup>
+
+## Request parameters
+
+Send a JSON body with `Content-Type: application/json`. Neosantara returns raw audio bytes with a matching `Content-Type` header (`audio/mpeg`, `audio/wav`, `audio/opus`, `audio/flac`, `audio/aac`, or `audio/pcm`). See the full schema in the [`POST /v1/audio/speech` API Reference](/api-reference/audio/create-speech).
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `model` | `string` | Yes | TTS model ID (`s3-pro-free`, `gemini-3.8-flash-lite-tts`, `gemini-3.8-flash-tts`) or prefixed alias (`fish-audio/s3-pro-free`, `google/gemini-3.8-flash-lite-tts`, `google/gemini-3.8-flash-tts`). |
+| `input` | `string` | Yes | Text to speak (1 to 4,096 characters). |
+| `voice` | `string` | Optional | OpenAI preset (`alloy`, `nova`, `echo`, and others), a Gemini prebuilt voice (`Kore`, `Zephyr`, `Puck`, `Charon`), or a Fish Audio voice reference ID. Defaults to `alloy`. |
+| `response_format` | `string` | Optional | Output audio format: `mp3` (default), `wav`, `opus`, `flac`, `aac`, or `pcm`. |
+| `speed` | `number` | Optional | Speaking speed (`0.25` to `4.0`, default `1.0`). |
+| `instructions` | `string` | Optional | Style or pacing guidance for models that support it (up to 2,000 characters). |
+
+## Voice mapping by provider
+
+Neosantara translates `voice` per upstream provider so OpenAI SDK code stays portable across models:
+
+- **Google Gemini TTS (`gemini-3.8-flash-lite-tts`, `gemini-3.8-flash-tts`):** All 11 OpenAI presets map to the Gemini prebuilt voices below. Any of Gemini's 30 native voice names (`Kore`, `Puck`, `Zephyr`, `Charon`, etc.) pass through verbatim.
+- **Fish Audio (`s3-pro-free`):** Standard OpenAI presets (`alloy` through `verse`) are omitted so Fish Audio uses its default voice. Custom Fish Audio voice reference IDs pass through verbatim.
+
+| OpenAI preset | Gemini voice | OpenAI preset | Gemini voice |
+| :-- | :-- | :-- | :-- |
+| `alloy` | `Kore` | `nova` | `Zephyr` |
+| `ash` | `Orus` | `onyx` | `Charon` |
+| `ballad` | `Leda` | `sage` | `Umbriel` |
+| `coral` | `Aoede` | `shimmer` | `Despina` |
+| `echo` | `Puck` | `verse` | `Algieba` |
+| `fable` | `Fenrir` | | |
+
+## Output formats and billing
+
+Gemini TTS models return 24kHz PCM upstream. Neosantara encodes that audio into your requested format: `wav` with `wavefile`, `mp3`/`opus`/`flac`/`aac` with `ffmpeg`, and raw `pcm` without transcoding.
+
+`s3-pro-free` (`$0`) works on the Free tier without a deposit. `gemini-3.8-flash-lite-tts` and `gemini-3.8-flash-tts` use zero-markup passthrough pricing and require a funded PAYG balance.
+
+## Available Text-to-Speech models
+
+<ModelsTtsTable />

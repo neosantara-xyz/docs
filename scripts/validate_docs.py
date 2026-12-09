@@ -59,6 +59,23 @@ def main():
             pass
     openapi_paths = openapi_spec.get("paths", {})
 
+    def slugify_mintlify(text):
+        return re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-")
+
+    openapi_endpoint_urls = set()
+    for ep_path, methods in openapi_paths.items():
+        if not isinstance(methods, dict):
+            continue
+        for method_name, op in methods.items():
+            if not isinstance(op, dict):
+                continue
+            tags = op.get("tags") or ["endpoint"]
+            summary = op.get("summary") or op.get("operationId") or ep_path
+            tag_slug = slugify_mintlify(tags[0])
+            sum_slug = slugify_mintlify(summary)
+            if tag_slug and sum_slug:
+                openapi_endpoint_urls.add(f"api-reference/{tag_slug}/{sum_slug}")
+
     # 1. Check that all referenced pages exist
     for page in referenced_pages:
         if page.startswith("http://") or page.startswith("https://"):
@@ -118,6 +135,8 @@ def main():
             target_index = DOCS_DIR / target_url / "index.mdx"
             # In multilingual Mintlify, links can be root-relative to language prefix
             # or directly without prefix if rewritten
+            if target_url in openapi_endpoint_urls or re.sub(r"^(?:id|en)/", "", target_url) in openapi_endpoint_urls:
+                continue
             if not (target_mdx.exists() or target_index.exists() or (DOCS_DIR / target_url).exists()):
                 # Try relative to current file language if applicable
                 rel_parts = file.relative_to(DOCS_DIR).parts

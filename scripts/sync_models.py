@@ -65,6 +65,12 @@ CAPABILITY_PRESETS = {
         "title": "Model Generasi Gambar",
         "description": "Model pembuatan gambar visual dari teks via /v1/images/generations"
     },
+    "image-edit": {
+        "filename": "models-image-edit-table.mdx",
+        "filter": lambda m: "image_editing" in m.get("capabilities", []),
+        "title": "Model Editing Gambar",
+        "description": "Model editing, inpainting, dan komposisi multi-gambar via /v1/images/edits"
+    },
     "ocr": {
         "filename": "models-ocr-table.mdx",
         "filter": lambda m: "ocr" in m.get("capabilities", []),
@@ -75,7 +81,13 @@ CAPABILITY_PRESETS = {
         "filename": "models-audio-table.mdx",
         "filter": lambda m: "audio_transcription" in m.get("capabilities", []),
         "title": "Model Audio & Transkripsi",
-        "description": "Model pemrosesan suara dan transkripsi via /v1/audio"
+        "description": "Model transkripsi suara menjadi teks via /v1/audio/transcriptions"
+    },
+    "tts": {
+        "filename": "models-tts-table.mdx",
+        "filter": lambda m: "text_to_speech" in m.get("capabilities", []),
+        "title": "Model Text-to-Speech (TTS)",
+        "description": "Model sintesis suara dari teks via /v1/audio/speech"
     }
 }
 
@@ -135,6 +147,14 @@ def resolve_public_owner(m_id, owned_by=""):
         return "Cerebras"
     if "agnes" in m_id_lower:
         return "Agnes AI"
+    if "fish-audio" in m_id_lower or m_id_lower.startswith(("s1-pro", "s2-pro", "s3-pro")):
+        return "Fish Audio"
+    if "solar-" in m_id_lower or "upstage" in m_id_lower:
+        return "Upstage"
+    if "tinsel" in m_id_lower or "stealth" in m_id_lower:
+        return "Stealth"
+    if "dola" in m_id_lower or "seed-2" in m_id_lower:
+        return "ByteDance"
     if "nv-embed" in m_id_lower:
         return "NVIDIA"
     if "ling" in m_id_lower or "inclusionai" in m_id_lower:
@@ -196,7 +216,7 @@ def format_context(ctx):
 def format_pricing(pricing):
     if not pricing or not isinstance(pricing, dict):
         return "-"
-    curr = pricing.get("currency", "USD")
+    curr = pricing.get("currency") or "IDR"
     if "per_second" in pricing:
         sec = pricing["per_second"]
         if curr == "USD":
@@ -208,13 +228,33 @@ def format_pricing(pricing):
     if "per_image" in pricing:
         img = pricing["per_image"]
         if isinstance(img, dict):
-            img = img.get("1024x1024") or (next(iter(img.values())) if img else 0)
+            vals = [v for v in img.values() if isinstance(v, (int, float))]
+            if not vals or max(vals) == 0:
+                return "Free / Included"
+            lo, hi = min(vals), max(vals)
+            if lo != hi:
+                if curr == "USD":
+                    return f"${lo:g}–${hi:g}/img"
+                return f"Rp {int(lo):,}–Rp {int(hi):,}/img"
+            img = lo
+        if isinstance(img, (int, float)) and img == 0:
+            return "Free / Included"
         if curr == "USD":
             return f"${str(img).lstrip('$')}/img"
         try:
             return f"Rp {int(img):,}/img"
         except Exception:
             return f"Rp {img}/img"
+    if "per_million_characters" in pricing:
+        pmc = pricing["per_million_characters"]
+        if isinstance(pmc, (int, float)) and pmc == 0:
+            return "Free / Included"
+        if curr == "USD":
+            return f"${str(pmc).lstrip('$')}/1M chars"
+        try:
+            return f"Rp {int(pmc):,}/1M chars"
+        except Exception:
+            return f"Rp {pmc}/1M chars"
         
     prompt = pricing.get("prompt")
     completion = pricing.get("completion")
@@ -253,10 +293,14 @@ def format_capabilities(caps):
         labels.append("Embeddings")
     if "image_generation" in caps:
         labels.append("Image Gen")
+    if "image_editing" in caps:
+        labels.append("Image Edit")
     if "ocr" in caps:
         labels.append("OCR")
     if "audio_transcription" in caps:
         labels.append("Audio")
+    if "text_to_speech" in caps:
+        labels.append("TTS")
     return ", ".join(labels) if labels else "Text"
 
 def generate_markdown(models):

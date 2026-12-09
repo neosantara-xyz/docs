@@ -1,0 +1,161 @@
+---
+title: "Image Editing"
+description: "Edit images, inpaint with masks, and combine multiple reference images via /v1/images/edits."
+icon: "wand-magic-sparkles"
+related:
+  - /en/gateway/capabilities/image-generation
+  - /en/gateway/chat-completions/vision
+  - /en/gateway/models
+---
+
+import ModelsImageEditTable from '/snippets/models-image-edit-table.mdx';
+
+[`POST /v1/images/edits`](/api-reference/images/create-image-edit) accepts up to 10 source images for editing, transparent-mask inpainting, or multi-image composition. Neosantara supports both `multipart/form-data` (OpenAI SDK) and `application/json` (`images: [{ image_url }]`).
+
+<CodeGroup>
+
+```python Python (Single Image) icon="python"
+import base64
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.neosantara.xyz/v1",
+    api_key=os.environ["NEOSANTARA_API_KEY"],
+)
+
+with open("product.png", "rb") as img:
+    response = client.images.edit(
+        model="muse-image-1.0",
+        image=img,
+        prompt="Replace the background with a plain wooden desk lit by morning window light from the left.",
+        size="1024x1024",
+    )
+
+with open("edited.png", "wb") as out:
+    out.write(base64.b64decode(response.data[0].b64_json))
+```
+
+```python Python (Inpainting + Mask) icon="python"
+import base64
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.neosantara.xyz/v1",
+    api_key=os.environ["NEOSANTARA_API_KEY"],
+)
+
+with open("room.png", "rb") as img, open("wall-mask.png", "rb") as mask:
+    response = client.images.edit(
+        model="gpt-image-2",
+        image=img,
+        mask=mask,
+        prompt="Fill the transparent wall region in the mask with a teak wood bookshelf.",
+        size="1024x1024",
+    )
+
+with open("room-edited.png", "wb") as out:
+    out.write(base64.b64decode(response.data[0].b64_json))
+```
+
+```javascript Node.js (Multi-Image) icon="js"
+import fs from "fs";
+import OpenAI, { toFile } from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://api.neosantara.xyz/v1",
+  apiKey: process.env.NEOSANTARA_API_KEY,
+});
+
+const response = await client.images.edit({
+  model: "gemini-3.1-flash-image",
+  image: [
+    await toFile(fs.createReadStream("subject.png"), "subject.png", { type: "image/png" }),
+    await toFile(fs.createReadStream("style-ref.jpg"), "style-ref.jpg", { type: "image/jpeg" }),
+  ],
+  prompt: "Take the subject from the first image and apply the lighting from the second image.",
+  size: "1024x1024",
+});
+
+const buf = Buffer.from(response.data[0].b64_json, "base64");
+await fs.promises.writeFile("edited.png", buf);
+```
+
+```bash cURL (JSON image_url) icon="terminal"
+curl -X POST https://api.neosantara.xyz/v1/images/edits \
+  -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "muse-image-1.0",
+    "prompt": "Add late-afternoon sunset reflections across the glass windows.",
+    "images": [
+      { "image_url": "https://example.com/building.png" }
+    ],
+    "size": "1024x1024",
+    "response_format": "b64_json"
+  }'
+```
+
+</CodeGroup>
+
+## Sample response
+
+```json
+{
+  "id": "img-9f3a2c8b4e1d7a6051c29b3e",
+  "object": "image",
+  "created": 1765270800,
+  "model": "muse-image-1.0",
+  "data": [
+    {
+      "b64_json": "iVBORw0KGgoAAAANSUhEUgAA..."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 18,
+    "completion_tokens": 200,
+    "total_tokens": 218
+  }
+}
+```
+
+## Request parameters
+
+See the full schema in the [`POST /v1/images/edits` API Reference](/api-reference/images/create-image-edit).
+
+| Parameter | Type | Required | Description |
+| :-- | :-- | :-- | :-- |
+| `model` | `string` | Yes | Any model with `image_editing` capability (`muse-image-1.0`, `gemini-3.1-flash-image`, `gpt-image-2`, `grok-imagine-image`, `grok-imagine-image-2.0`, `agnes-image-2.5-flash`) or prefixed alias (`meta/muse-image-1.0`, `google/gemini-3.1-flash-image`, `openai/gpt-image-2`). |
+| `prompt` | `string` | Yes | Edit instructions (up to 32,000 characters). |
+| `image` / `image[]` | `file` (multipart) | Yes (multipart) | 1 to 10 source image files (`png`, `jpeg`, `webp`). Max total request payload is 25 MB. |
+| `images` | `array` (JSON) | Yes (JSON) | Array of 1 to 10 `{ "image_url": "https://..." }` objects or `data:image/...;base64,...` data URIs. |
+| `mask` | `file` / `object` | Optional | Transparent PNG (alpha `0` marks editable regions, max 4 MB). |
+| `size` | `string` | Optional | Output dimensions (`1024x1024`, `2048x2048`, or `auto`). |
+| `n` | `integer` | Optional | Number of edited images to return (`1` to `10`, default `1`). |
+| `quality` | `string` | Optional | Output quality (`auto`, `low`, `medium`, `high`, `standard`, `hd`). |
+| `background` | `string` | Optional | Background transparency mode for supported models (`transparent`, `opaque`, `auto`). |
+| `output_format` | `string` | Optional | Encoded file format (`png`, `jpeg`, `webp`). |
+| `response_format` | `string` | Optional | `"b64_json"` (default, raw base64 without a `data:` prefix) or `"url"` (temporary `/share/generated/...` link valid for 5 minutes). |
+
+## Provider behavior
+
+| Model / Provider | `mask` support | Per-image pricing | Tier access |
+| :-- | :-- | :-- | :-- |
+| `muse-image-1.0` (Meta) | Native | Flat (`$0.01`) | PAYG (funded balance required) |
+| `gemini-3.1-flash-image` (Google) | Guided mask part | Tiered (`$0.045`–`$0.151` by output dimensions) | PAYG (funded balance required) |
+| `gpt-image-2` (OpenAI) | Native | Flat (`$0.04`) | PAYG (funded balance required) |
+| `grok-imagine-image` / `2.0` (xAI) | Native | `$0.02` / tiered `$0.06`–`$0.08` | PAYG (funded balance required) |
+| `agnes-image-2.5-flash` / `2.0` / `2.1` (Agnes AI) | Native | Free (`$0`) | Free (watermarked) and PAYG |
+
+## Reservations, file validation, and billing
+
+<Tip>
+On resolution-tiered models like `gemini-3.1-flash-image` or `grok-imagine-image-2.0`, pass an explicit `size` such as `"1024x1024"`. When `size` is omitted or set to `"auto"`, Neosantara holds a reservation at the highest resolution tier and refunds any unused difference after measuring the actual output pixels.
+</Tip>
+
+Neosantara caps total uploads at 25 MB (up to 10 images) and inspects every image header before forwarding to upstream providers. In JSON mode, Neosantara resolves and checks DNS on every remote URL to block private and loopback IPs.
+
+## Available image editing models
+
+<ModelsImageEditTable />

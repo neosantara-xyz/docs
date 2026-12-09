@@ -1,8 +1,9 @@
 ---
 title: "Image Generation"
-description: "Synthesize high-resolution imagery from text prompts via /v1/images/generations."
+description: "Generate images from text prompts via the /v1/images/generations endpoint."
 icon: "image"
 related:
+  - /en/gateway/capabilities/image-editing
   - /en/gateway/capabilities/video-generation
   - /en/gateway/chat-completions/vision
   - /en/gateway/models
@@ -10,7 +11,7 @@ related:
 
 import ModelsImageTable from '/snippets/models-image-table.mdx';
 
-The `/v1/images/generations` endpoint provides OpenAI Images API compatibility to generate images from natural language descriptions.
+[`POST /v1/images/generations`](/api-reference/images/create-image) generates images from text prompts using the OpenAI Images API schema.
 
 <CodeGroup>
 
@@ -24,7 +25,7 @@ client = OpenAI(
 )
 
 response = client.images.generate(
-    model="imagen-4.0-fast",
+    model="muse-image-1.0",
     prompt="Terraced rice fields in Ubud Bali at sunrise, photorealistic, cinematic lighting.",
     size="1024x1024",
     n=1
@@ -43,7 +44,7 @@ const client = new OpenAI({
 });
 
 const response = await client.images.generate({
-  model: "imagen-4.0-fast",
+  model: "muse-image-1.0",
   prompt: "Terraced rice fields in Ubud Bali at sunrise, photorealistic.",
   size: "1024x1024",
   n: 1,
@@ -57,7 +58,7 @@ curl -X POST https://api.neosantara.xyz/v1/images/generations \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "imagen-4.0-fast",
+    "model": "muse-image-1.0",
     "prompt": "Terraced rice fields in Ubud Bali at sunrise.",
     "size": "1024x1024",
     "n": 1
@@ -66,49 +67,73 @@ curl -X POST https://api.neosantara.xyz/v1/images/generations \
 
 </CodeGroup>
 
-## Request Parameters
+## Sample response
+
+```json
+{
+  "id": "img-4a7c8d1e2b9f6a03e5c17d42",
+  "object": "image",
+  "created": 1765270800,
+  "model": "muse-image-1.0",
+  "data": [
+    {
+      "url": "https://api.neosantara.xyz/share/generated/c8e1f0a2b4d6..."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 14,
+    "completion_tokens": 100,
+    "total_tokens": 114
+  }
+}
+```
+
+## Request parameters
+
+See the full response schema in the [`POST /v1/images/generations` API Reference](/api-reference/images/create-image).
 
 | Parameter | Type | Required | Description |
 | :-- | :-- | :-- | :-- |
 | `prompt` | `string` | Yes | Visual description of the desired image. |
-| `model` | `string` | Yes | Model identifier (e.g., `imagen-4.0-fast`, `titan-image-g1`). |
+| `model` | `string` | Yes | Model identifier (e.g., `muse-image-1.0`, `gemini-3.1-flash-image`, `gpt-image-2`, `agnes-image-2.5-flash`). |
 | `size` | `string` | Optional | Output resolution (`1024x1024`, `512x512`). Default `1024x1024`. |
 | `n` | `integer` | Optional | Number of image variations to generate (1 to 4). Default `1`. |
-| `response_format` | `string` | Optional | Output format: `"url"` or `"b64_json"`. Default `"url"`. |
+| `response_format` | `string` | Optional | Output format: `"url"` (ephemeral 5-minute link) or `"b64_json"` (raw base64 per OpenAI SDK spec). Default `"url"`. |
 
-## Technical Architecture & Caching
+## Caching, security, and billing
 
-- **Synchronous vs Asynchronous**: The standard `/v1/images/generations` endpoint operates synchronously for real-time applications. For high-resolution generation or batch pipelines, use the [Responses API](/en/gateway/responses-api) with `background: true` to prevent HTTP timeouts.
-- **Ephemeral CDN & TTL Caching**: Generated images are delivered through high-speed edge CDN storage via signed URLs. Links remain valid for **5 minutes** (TTL). Ingest assets into permanent cloud storage (S3/GCS/R2) if long-term persistence is required.
-- **SSRF Mitigation**: When providing input image URLs for variations or inpainting, the gateway security bridge validates public IP ranges and blocks loopback or private addresses to prevent Server-Side Request Forgery.
-- **Rupiah Metering**: Image generation is billed on a per-image unit basis rather than token count. Costs are deducted directly from your prepaid Rupiah balance.
+[`POST /v1/images/generations`](/api-reference/images/create-image) runs synchronously. For long-running jobs or batch pipelines, use the [Responses API](/en/gateway/responses-api) with `background: true`.
 
-## Visual Showcase
+When using `response_format: "url"`, Neosantara serves generated images through temporary links that expire after 5 minutes. Copy the output to your own object storage (S3, GCS, or R2) if you need long-term retention. To edit or inpaint existing images, use [`POST /v1/images/edits`](/api-reference/images/create-image-edit).
 
-Output examples generated directly through the Neosantara API:
+Billing is per delivered image (per-image pricing) and deducted from your Rupiah balance. Free models (`agnes-image-*`) work on the Free tier with a Neosantara watermark, while paid models require a funded PAYG balance.
 
-### Fast Inference
-**Model**: `imagen-4.0-fast`
+## Output gallery
+
+Archived visual samples from the Neosantara API (for new integrations, use active models such as `muse-image-1.0`, `gemini-3.1-flash-image`, or `gpt-image-2`):
+
+### Fast inference (archived)
+Archived model: `imagen-4.0-fast` (deprecated — use `muse-image-1.0` or `gemini-3.1-flash-image`)
 
 <Frame caption="Prompt: 'A vibrant digital painting of a high-tech laboratory in Jakarta, neon highlights, futuristic design, extremely detailed.'">
   <img src="/images/showcase-imagen.png" alt="Imagen 4.0 Fast output showcase" />
 </Frame>
 
-### Artistic & Fantasy
+### Artistic and fantasy
 **Model**: `sdxl-lightning`
 
 <Frame caption="Prompt: 'A majestic Indonesian temple in the clouds, ethereal lighting, high fantasy art style, 8k.'">
   <img src="/images/showcase-artistic.png" alt="Artistic fantasy output showcase" />
 </Frame>
 
-### Realistic Photography
-**Model**: `titan-image-g1`
+### Realistic photography (archived)
+Archived model: `titan-image-g1` (deprecated — use `muse-image-1.0` or `gpt-image-2`)
 
 <Frame caption="Prompt: 'A realistic high-detail photograph of a Balinese traditional dancer performing at night, focused lighting.'">
   <img src="/images/showcase-titan-base.png" alt="Realistic photography output showcase" />
 </Frame>
 
-### Image-to-Image Transformation
+### Image-to-image transformation
 **Model**: `stable-diffusion-v1-5-img2img`
 
 Transform existing images into new visual styles while preserving original structural composition.
@@ -122,6 +147,6 @@ Transform existing images into new visual styles while preserving original struc
   </Card>
 </CardGroup>
 
-## Available Image Generation Models
+## Available image generation models
 
 <ModelsImageTable />

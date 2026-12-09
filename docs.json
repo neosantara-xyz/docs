@@ -174,8 +174,10 @@
                 "group": "Modalitas Khusus",
                 "pages": [
                   "id/gateway/capabilities/image-generation",
+                  "id/gateway/capabilities/image-editing",
                   "id/gateway/capabilities/video-generation",
                   "id/gateway/capabilities/audio",
+                  "id/gateway/capabilities/text-to-speech",
                   "id/gateway/capabilities/ocr",
                   "id/gateway/capabilities/embeddings"
                 ],
@@ -346,7 +348,9 @@
                 "openapi": "api-reference/openapi.json",
                 "pages": [
                   "POST /v1/images/generations",
+                  "POST /v1/images/edits",
                   "POST /v1/audio/transcriptions",
+                  "POST /v1/audio/speech",
                   "POST /v1/ocr",
                   "POST /v1/embeddings",
                   "POST /v1/videos",
@@ -524,8 +528,10 @@
                 "group": "Specialized Modalities",
                 "pages": [
                   "en/gateway/capabilities/image-generation",
+                  "en/gateway/capabilities/image-editing",
                   "en/gateway/capabilities/video-generation",
                   "en/gateway/capabilities/audio",
+                  "en/gateway/capabilities/text-to-speech",
                   "en/gateway/capabilities/ocr",
                   "en/gateway/capabilities/embeddings"
                 ],
@@ -696,7 +702,9 @@
                 "openapi": "api-reference/openapi.json",
                 "pages": [
                   "POST /v1/images/generations",
+                  "POST /v1/images/edits",
                   "POST /v1/audio/transcriptions",
+                  "POST /v1/audio/speech",
                   "POST /v1/ocr",
                   "POST /v1/embeddings",
                   "POST /v1/videos",

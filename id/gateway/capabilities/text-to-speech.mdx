@@ -1,0 +1,107 @@
+---
+title: "Text-to-Speech (TTS)"
+description: "Ubah teks menjadi audio biner lewat endpoint /v1/audio/speech."
+icon: "volume-high"
+related:
+  - /id/gateway/capabilities/audio
+  - /id/gateway/models
+  - /id/gateway/operations/files
+---
+
+import ModelsTtsTable from '/snippets/models-tts-table.mdx';
+
+Endpoint [`POST /v1/audio/speech`](/api-reference/audio/create-speech) menerima teks hingga 4.096 karakter dan mengembalikan audio biner dalam format `mp3`, `wav`, `opus`, `flac`, `aac`, atau `pcm`. Skemanya mengikuti OpenAI Audio Speech API sehingga bisa langsung dipakai lewat OpenAI SDK.
+
+<CodeGroup>
+
+```python Python (OpenAI SDK) icon="python"
+from openai import OpenAI
+import os
+
+client = OpenAI(
+    base_url="https://api.neosantara.xyz/v1",
+    api_key=os.environ["NEOSANTARA_API_KEY"],
+)
+
+with client.audio.speech.with_streaming_response.create(
+    model="s3-pro-free",
+    voice="alloy",
+    input="Pesanan nomor 482 sudah siap dijemput kurir di gerai Kemang. Estimasi tiba lima belas menit lagi.",
+    response_format="mp3",
+) as response:
+    response.stream_to_file("notifikasi-pesanan.mp3")
+```
+
+```javascript Node.js (OpenAI SDK) icon="js"
+import fs from "fs";
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://api.neosantara.xyz/v1",
+  apiKey: process.env.NEOSANTARA_API_KEY,
+});
+
+const response = await client.audio.speech.create({
+  model: "gemini-3.8-flash-lite-tts",
+  voice: "nova",
+  input: "Pesanan nomor 482 sudah siap dijemput kurir di gerai Kemang. Estimasi tiba lima belas menit lagi.",
+  response_format: "mp3",
+});
+
+const buffer = Buffer.from(await response.arrayBuffer());
+await fs.promises.writeFile("notifikasi-pesanan.mp3", buffer);
+```
+
+```bash cURL icon="terminal"
+curl -X POST https://api.neosantara.xyz/v1/audio/speech \
+  -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "s3-pro-free",
+    "voice": "alloy",
+    "input": "Pesanan nomor 482 sudah siap dijemput kurir di gerai Kemang. Estimasi tiba lima belas menit lagi.",
+    "response_format": "mp3"
+  }' \
+  --output notifikasi-pesanan.mp3
+```
+
+</CodeGroup>
+
+## Parameter permintaan
+
+Kirim body JSON dengan header `Content-Type: application/json`. Neosantara mengembalikan byte audio mentah dengan `Content-Type` sesuai format yang diminta (`audio/mpeg`, `audio/wav`, `audio/opus`, `audio/flac`, `audio/aac`, atau `audio/pcm`). Lihat kontrak respons lengkap di [Referensi API `POST /v1/audio/speech`](/api-reference/audio/create-speech).
+
+| Parameter | Tipe | Wajib | Keterangan |
+| :-- | :-- | :-- | :-- |
+| `model` | `string` | Ya | ID model TTS (`s3-pro-free`, `gemini-3.8-flash-lite-tts`, `gemini-3.8-flash-tts`) atau alias berprefiks (`fish-audio/s3-pro-free`, `google/gemini-3.8-flash-lite-tts`, `google/gemini-3.8-flash-tts`). |
+| `input` | `string` | Ya | Teks yang dibacakan (1 sampai 4.096 karakter). |
+| `voice` | `string` | Opsional | Preset suara OpenAI (`alloy`, `nova`, `echo`, dan lainnya), nama voice Gemini (`Kore`, `Zephyr`, `Puck`, `Charon`), atau voice reference ID untuk Fish Audio. Default `alloy`. |
+| `response_format` | `string` | Opsional | Format audio output: `mp3` (default), `wav`, `opus`, `flac`, `aac`, atau `pcm`. |
+| `speed` | `number` | Opsional | Kecepatan baca (`0.25` sampai `4.0`, default `1.0`). |
+| `instructions` | `string` | Opsional | Arahan gaya atau intonasi baca untuk model yang mendukung (maksimal 2.000 karakter). |
+
+## Pemetaan suara per provider
+
+Neosantara menerjemahkan nilai `voice` sesuai provider model agar kode OpenAI SDK tetap jalan lintas model:
+
+- **Google Gemini TTS (`gemini-3.8-flash-lite-tts`, `gemini-3.8-flash-tts`):** 11 preset OpenAI dipetakan ke prebuilt voice Gemini berikut. Jika Anda mengirim salah satu dari 30 nama voice native Gemini (seperti `Kore`, `Puck`, `Zephyr`, atau `Charon`), Neosantara meneruskannya apa adanya.
+- **Fish Audio (`s3-pro-free`):** Preset OpenAI (`alloy` sampai `verse`) diabaikan sehingga memakai suara default Fish Audio. Jika Anda mengirim custom voice reference ID Fish Audio, Neosantara meneruskannya apa adanya.
+
+| Preset OpenAI | Voice Gemini | Preset OpenAI | Voice Gemini |
+| :-- | :-- | :-- | :-- |
+| `alloy` | `Kore` | `nova` | `Zephyr` |
+| `ash` | `Orus` | `onyx` | `Charon` |
+| `ballad` | `Leda` | `sage` | `Umbriel` |
+| `coral` | `Aoede` | `shimmer` | `Despina` |
+| `echo` | `Puck` | `verse` | `Algieba` |
+| `fable` | `Fenrir` | | |
+
+## Format output dan billing
+
+Model Gemini TTS mengirim PCM 24kHz dari upstream. Neosantara mengenkode audio tersebut ke format pilihan Anda: `wav` memakai `wavefile`, `mp3`/`opus`/`flac`/`aac` memakai `ffmpeg`, dan `pcm` dikirim langsung tanpa transcoding.
+
+`s3-pro-free` (`$0`) bisa langsung dipakai di tier Free tanpa deposit. `gemini-3.8-flash-lite-tts` dan `gemini-3.8-flash-tts` memakai harga passthrough upstream tanpa markup dan memerlukan saldo PAYG aktif.
+
+## Model Text-to-Speech yang tersedia
+
+<ModelsTtsTable />
