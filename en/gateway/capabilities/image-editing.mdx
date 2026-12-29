@@ -48,7 +48,7 @@ client = OpenAI(
 
 with open("room.png", "rb") as img, open("wall-mask.png", "rb") as mask:
     response = client.images.edit(
-        model="gpt-image-2",
+        model="muse-image-1.0",
         image=img,
         mask=mask,
         prompt="Fill the transparent wall region in the mask with a teak wood bookshelf.",
@@ -126,7 +126,7 @@ See the full schema in the [`POST /v1/images/edits` API Reference](/api-referenc
 
 | Parameter | Type | Required | Description |
 | :-- | :-- | :-- | :-- |
-| `model` | `string` | Yes | Any model with `image_editing` capability (`muse-image-1.0`, `gemini-3.1-flash-image`, `gpt-image-2`, `grok-imagine-image`, `grok-imagine-image-2.0`, `agnes-image-2.5-flash`) or prefixed alias (`meta/muse-image-1.0`, `google/gemini-3.1-flash-image`, `openai/gpt-image-2`). |
+| `model` | `string` | Yes | Any model with `image_editing` capability (`muse-image-1.0`, `gemini-3.1-flash-image`, `agnes-image-2.5-flash`) or prefixed alias (`meta/muse-image-1.0`, `google/gemini-3.1-flash-image`). |
 | `prompt` | `string` | Yes | Edit instructions (up to 32,000 characters). |
 | `image` / `image[]` | `file` (multipart) | Yes (multipart) | 1 to 10 source image files (`png`, `jpeg`, `webp`). Max total request payload is 25 MB. |
 | `images` | `array` (JSON) | Yes (JSON) | Array of 1 to 10 `{ "image_url": "https://..." }` objects or `data:image/...;base64,...` data URIs. |
@@ -144,14 +144,12 @@ See the full schema in the [`POST /v1/images/edits` API Reference](/api-referenc
 | :-- | :-- | :-- | :-- |
 | `muse-image-1.0` (Meta) | Native | Flat (`$0.01`) | PAYG (funded balance required) |
 | `gemini-3.1-flash-image` (Google) | Guided mask part | Tiered (`$0.045`–`$0.151` by output dimensions) | PAYG (funded balance required) |
-| `gpt-image-2` (OpenAI) | Native | Flat (`$0.04`) | PAYG (funded balance required) |
-| `grok-imagine-image` / `2.0` (xAI) | Native | `$0.02` / tiered `$0.06`–`$0.08` | PAYG (funded balance required) |
 | `agnes-image-2.5-flash` / `2.0` / `2.1` (Agnes AI) | Native | Free (`$0`) | Free (watermarked) and PAYG |
 
 ## Reservations, file validation, and billing
 
 <Tip>
-On resolution-tiered models like `gemini-3.1-flash-image` or `grok-imagine-image-2.0`, pass an explicit `size` such as `"1024x1024"`. When `size` is omitted or set to `"auto"`, Neosantara holds a reservation at the highest resolution tier and refunds any unused difference after measuring the actual output pixels.
+On resolution-tiered models like `gemini-3.1-flash-image`, pass an explicit `size` such as `"1024x1024"`. When `size` is omitted or set to `"auto"`, Neosantara holds a reservation at the highest resolution tier and refunds any unused difference after measuring the actual output pixels.
 </Tip>
 
 Neosantara caps total uploads at 25 MB (up to 10 images) and inspects every image header before forwarding to upstream providers. In JSON mode, Neosantara resolves and checks DNS on every remote URL to block private and loopback IPs.

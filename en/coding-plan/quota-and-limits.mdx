@@ -50,9 +50,9 @@ Each covered model deducts credit with a **fixed static multiplier** (multiplier
 
 | Multiplier | Group | Example Models |
 | :-- | :-- | :-- |
-| **1×** | Standard & flagship 1× models | `claude-sonnet-4-6`, `claude-opus-4-6`, `claude-sonnet-5.5`, `claude-opus-5.5`, `gemini-3-flash`, `gemini-3.1-flash-lite`, `gemini-4-hydrogen`, `gemini-4-argon`, `gpt-6-luna`, `garda-core`, `minimax-m2.7`, `gpt-oss-120b`, `mimo-v2.6-flash-free` |
-| **1.5×** | Paid-upstream models | `deepseek-v4-flash`, `deepseek-v4.1-flash`, `glm-5.3-flash`, `minimax-m3`, `claude-4.5-sonnet`, `claude-4.5-opus`, `claude-4-5-haiku`, `muse-spark-1.3`, `muse-wonder-1.0`, `muse-ember-1.0`, `ernie-5.5-flash-preview-free`, `mimo-v2.5`, `mimo-v2.5-pro` |
-| **1.6×** | Heavy paid-upstream models | `deepseek-v4-pro`, `kimi-k3`, `glm-5.3`, `gpt-6.1-sol` |
+| **1×** | Standard & flagship 1× models | `claude-opus-4-6`, `claude-sonnet-4-6`, `gemini-4-hydrogen`, `gemini-3-flash`, `gemini-3.1-flash-lite`, `gpt-oss-120b`, `garda-core`, `solar-mini-4.5-free` |
+| **1.5×** | Paid-upstream models | `muse-ember-1.1`, `muse-ember-1.0`, `muse-spark-1.3`, `muse-wonder-1.0`, `deepseek-v4-flash`, `glm-5.3-flash`, `kimi-k2.5`, `claude-4-5-haiku` |
+| **1.6×** | Heavy paid-upstream models | `deepseek-v4-pro` |
 
 <Note>
   You can inspect the live tier allowlists and multipliers directly in the [Coding Plan Dashboard](https://app.neosantara.xyz/coding-plan).
@@ -60,11 +60,11 @@ Each covered model deducts credit with a **fixed static multiplier** (multiplier
 
 ## Free-Model Daily Request Cap
 
-Zero-cost models (`input = 0`, `output = 0`, such as `ernie-5.5-flash-preview-free` and `mimo-v2.6-flash-free`) do not deduct Rupiah credit, but are capped at **100 requests per UTC day** per user. Responses include `x-neosantara-coding-free-daily-limit` and `x-neosantara-coding-free-daily-remaining` headers.
+Zero-cost models (`input = 0`, `output = 0`, such as `solar-mini-4.5-free`) do not deduct Rupiah credit, but are capped at **100 requests per UTC day** per user. Responses include `x-neosantara-coding-free-daily-limit` and `x-neosantara-coding-free-daily-remaining` headers.
 
 ## Add-on Models & Prepaid Credit
 
-Models designated as **Add-on** (for example `gemini-4-argon` or `claude-fable-5.1` when enabled in the add-on pool) draw from your separate **Prepaid Add-on Balance** rather than plan credit windows. Pricing equals the model's PAYG token cost plus a 40% add-on margin (minimum IDR 100 balance required before dispatch).
+Models designated as **Add-on** (shown in the Coding Plan Dashboard) draw from your separate **Prepaid Add-on Balance** rather than plan credit windows. Pricing equals the model's PAYG token cost plus a 40% add-on margin (minimum IDR 100 balance required before dispatch).
 
 | Add-on Top-Up Pack | Amount |
 | :-- | :-- |
@@ -75,6 +75,6 @@ Models designated as **Add-on** (for example `gemini-4-argon` or `claude-fable-5
 
 ## Credit Optimization Tips
 
-1. **Use Lighter Models for Routine Work**: use free-tier quota models like `mimo-v2.6-flash-free` (up to 100 req/day) or lower-cost models such as `gemini-3.1-flash-lite` or `deepseek-v4.1-flash` for file search and boilerplate edits.
+1. **Use Lighter Models for Routine Work**: use free-tier quota models like `solar-mini-4.5-free` (up to 100 req/day) or lower-cost models such as `gemini-3.1-flash-lite` or `muse-ember-1.1` for file search and boilerplate edits.
 2. **Preserve Prompt Prefixes**: keep system instructions and tool schemas stable so upstream prefix caching cuts input token charges.
 3. **Track Active Windows**: monitor your remaining 5-hour, 7-day, and 30-day credit in the [Coding Plan Dashboard](https://app.neosantara.xyz/coding-plan).

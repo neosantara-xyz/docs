@@ -27,7 +27,7 @@ client = OpenAI(
 
 # Turn 1: Store context on the gateway
 turn1 = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Hello, my name is Alex and I am a network engineer based in Jakarta.",
     instructions="Respond in a helpful, professional tone.",
     store=True
@@ -38,7 +38,7 @@ print(f"Turn 1 Output:\n{turn1.output_text}\n")
 
 # Turn 2: Continue conversation referencing Turn 1 ID
 turn2 = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Based on my role and location, which certification should I pursue first?",
     previous_response_id=turn1.id,
     store=True
@@ -49,7 +49,7 @@ print(f"Turn 2 Output (Context preserved):\n{turn2.output_text}\n")
 
 # Turn 3: Chain further from Turn 2
 turn3 = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="What is the estimated examination cost for that certification in Indonesia?",
     previous_response_id=turn2.id,
     store=True
@@ -68,7 +68,7 @@ const client = new OpenAI({
 
 // Turn 1: Persist context
 const turn1 = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Hello, my name is Alex and I am a network engineer based in Jakarta.",
   store: true,
 });
@@ -77,7 +77,7 @@ console.log("Turn 1 Output:", turn1.output_text);
 
 // Turn 2: Forward previous_response_id
 const turn2 = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Based on my background, which certification should I pursue first?",
   previous_response_id: turn1.id,
   store: true,
@@ -87,7 +87,7 @@ console.log("Turn 2 Output:", turn2.output_text);
 
 // Turn 3: Chain further
 const turn3 = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "What is the estimated examination cost for that certification in Indonesia?",
   previous_response_id: turn2.id,
   store: true,

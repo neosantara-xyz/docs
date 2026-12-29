@@ -57,7 +57,7 @@ matched_passage = res["result"]["matches"][0]["metadata"]["text"]
 
 # 3. Grounded generation via chat completion
 completion = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[
         {"role": "system", "content": f"Answer based strictly on this reference:\n\n{matched_passage}"},
         {"role": "user", "content": query_text}
@@ -184,7 +184,7 @@ print(completion.choices[0].message.content)
 
         # 3. Chat completion
         ans = client.chat.completions.create(
-            model="deepseek-v4.1-flash",
+            model="solar-mini-4.5-free",
             messages=[
                 {"role": "system", "content": "Provide factual answers strictly derived from the reference context."},
                 {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {query_text}"}
@@ -246,7 +246,7 @@ def main():
     
     passage = matches[0]["metadata"]["text"]
     response = client.chat.completions.create(
-        model="deepseek-v4.1-flash",
+        model="solar-mini-4.5-free",
         messages=[
             {"role": "system", "content": "Provide a concise answer based strictly on the reference."},
             {"role": "user", "content": f"Reference:\n{passage}\n\nQuestion: {question}"}

@@ -27,7 +27,7 @@ client = OpenAI(
 
 # Gunakan parameter reasoning secara langsung (atau extra_body pada SDK versi lama)
 response = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Buktikan secara matematis mengapa akar kuadrat dari 2 adalah bilangan irasional.",
     reasoning={
         "effort": "high"
@@ -46,7 +46,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Buktikan secara matematis mengapa akar kuadrat dari 2 adalah bilangan irasional.",
   // @ts-expect-error - ekstensi skema responses
   reasoning: {

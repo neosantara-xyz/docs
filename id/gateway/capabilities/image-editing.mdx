@@ -48,7 +48,7 @@ client = OpenAI(
 
 with open("ruangan.png", "rb") as img, open("mask-dinding.png", "rb") as mask:
     response = client.images.edit(
-        model="gpt-image-2",
+        model="muse-image-1.0",
         image=img,
         mask=mask,
         prompt="Ganti area dinding transparan pada mask dengan rak buku kayu jati.",
@@ -126,7 +126,7 @@ Lihat kontrak skema lengkapnya di [Referensi API `POST /v1/images/edits`](/api-r
 
 | Parameter | Tipe | Wajib | Keterangan |
 | :-- | :-- | :-- | :-- |
-| `model` | `string` | Ya | ID model dengan kapabilitas `image_editing` (`muse-image-1.0`, `gemini-3.1-flash-image`, `gpt-image-2`, `grok-imagine-image`, `grok-imagine-image-2.0`, `agnes-image-2.5-flash`) atau alias berprefiks (`meta/muse-image-1.0`, `google/gemini-3.1-flash-image`, `openai/gpt-image-2`). |
+| `model` | `string` | Ya | ID model dengan kapabilitas `image_editing` (`muse-image-1.0`, `gemini-3.1-flash-image`, `agnes-image-2.5-flash`) atau alias berprefiks (`meta/muse-image-1.0`, `google/gemini-3.1-flash-image`). |
 | `prompt` | `string` | Ya | Instruksi perubahan gambar (maksimal 32.000 karakter). |
 | `image` / `image[]` | `file` (multipart) | Ya (multipart) | 1 sampai 10 gambar sumber (`png`, `jpeg`, `webp`). Batas total payload 25 MB. |
 | `images` | `array` (JSON) | Ya (JSON) | Array berisi 1 sampai 10 objek `{ "image_url": "https://..." }` atau data URI `data:image/...;base64,...`. |
@@ -144,14 +144,12 @@ Lihat kontrak skema lengkapnya di [Referensi API `POST /v1/images/edits`](/api-r
 | :-- | :-- | :-- | :-- |
 | `muse-image-1.0` (Meta) | Native | Tetap (`$0.01`) | PAYG (wajib saldo) |
 | `gemini-3.1-flash-image` (Google) | Guided mask part | Bertingkat (`$0.045`–`$0.151` sesuai dimensi hasil) | PAYG (wajib saldo) |
-| `gpt-image-2` (OpenAI) | Native | Tetap (`$0.04`) | PAYG (wajib saldo) |
-| `grok-imagine-image` / `2.0` (xAI) | Native | `$0.02` / bertingkat `$0.06`–`$0.08` | PAYG (wajib saldo) |
 | `agnes-image-2.5-flash` / `2.0` / `2.1` (Agnes AI) | Native | Gratis (`$0`) | Free (dengan watermark) dan PAYG |
 
 ## Reservasi, validasi file, dan billing
 
 <Tip>
-Pada model berharga bertingkat menurut resolusi seperti `gemini-3.1-flash-image` atau `grok-imagine-image-2.0`, kirim parameter `size` secara eksplisit (misalnya `"1024x1024"`). Jika `size` kosong atau `"auto"`, Neosantara menahan reservasi di tier resolusi tertinggi lalu mengembalikan selisihnya setelah dimensi gambar hasil diukur.
+Pada model berharga bertingkat menurut resolusi seperti `gemini-3.1-flash-image`, kirim parameter `size` secara eksplisit (misalnya `"1024x1024"`). Jika `size` kosong atau `"auto"`, Neosantara menahan reservasi di tier resolusi tertinggi lalu mengembalikan selisihnya setelah dimensi gambar hasil diukur.
 </Tip>
 
 Neosantara membatasi ukuran request maksimal 25 MB (hingga 10 gambar) dan memeriksa header biner setiap file sebelum meneruskannya ke upstream. Pada mode JSON, Neosantara memvalidasi DNS setiap URL eksternal agar tidak mengarah ke IP privat atau loopback.

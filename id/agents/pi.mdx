@@ -38,7 +38,7 @@ Anda juga dapat menyimpan pengaturan default pada `~/.pi/config.json`:
   "provider": "openai",
   "baseURL": "https://api.neosantara.xyz/v1",
   "apiKey": "nsk_your_api_key_here",
-  "model": "deepseek-v4.1-flash"
+  "model": "muse-ember-1.1"
 }
 ```
 
@@ -53,7 +53,7 @@ pi
 Atau tentukan model dan provider langsung melalui argumen CLI:
 
 ```bash
-pi --provider openai --model deepseek-v4.1-flash
+pi --provider openai --model muse-ember-1.1
 ```
 
 Contoh instruksi koding interaktif:
@@ -68,9 +68,9 @@ Pi akan membaca file, menganalisis struktur kode, menampilkan diff perubahan, da
 
 | Kasus Penggunaan | Model Rujukan | Jendela Konteks | Karakteristik |
 | :--- | :--- | :--- | :--- |
-| **Penalaran & Refactoring Kompleks** | `deepseek-v4.1-flash` | 1.000.000 token | Akurasi sintaksis tinggi untuk kode TypeScript, Go, Python, dan Rust. |
+| **Penalaran & Refactoring Kompleks** | `muse-ember-1.1` | 1.000.000 token | Akurasi sintaksis tinggi untuk kode TypeScript, Go, Python, dan Rust. |
 | **Iterasi Cepat & Scripting** | `gemini-3.8-flash` | 1.000.000 token | Waktu respons sangat cepat untuk eksplorasi fungsi dan bug fix cepat. |
-| **Tugas Rutin & Unit Test** | `gpt-5.4-mini` | 128.000 token | Konsumsi token efisien untuk pembuatan unit test repetitif. |
+| **Tugas Rutin & Unit Test** | `solar-mini-4.5-free` | 512.000 token | Konsumsi token efisien untuk pembuatan unit test repetitif. |
 
 ## Perbandingan Coding Agent Terminal
 

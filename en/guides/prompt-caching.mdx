@@ -33,7 +33,7 @@ client = OpenAI(
 system_prompt = "You are a legal compliance auditor. " + ("Relevant statutory text... " * 120)
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="muse-ember-1.1",
     messages=[
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": "Does unencrypted personal data storage violate statutory privacy rules?"}
@@ -61,7 +61,7 @@ client = Anthropic(
 long_knowledge_base = "Corporate Operating Manual 2026...\n" + ("Standard operating protocols... " * 150)
 
 response = client.messages.create(
-    model="claude-fable-5.1",
+    model="claude-sonnet-4-6",
     max_tokens=1024,
     system=[
         {
@@ -91,7 +91,7 @@ curl -X POST https://api.neosantara.xyz/anthropic/v1/messages \
   -H "anthropic-version: 2023-06-01" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "claude-fable-5.1",
+    "model": "claude-sonnet-4-6",
     "max_tokens": 1024,
     "system": [
       {

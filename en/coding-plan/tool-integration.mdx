@@ -49,8 +49,8 @@ Edit `~/.claude/settings.json` (or export as environment variables):
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.neosantara.xyz/coding/paas/anthropic",
     "ANTHROPIC_API_KEY": "nsk_code_YOUR_KEY",
-    "ANTHROPIC_MODEL": "deepseek-v4.1-flash",
-    "ANTHROPIC_SMALL_FAST_MODEL": "deepseek-v4.1-flash",
+    "ANTHROPIC_MODEL": "muse-ember-1.1",
+    "ANTHROPIC_SMALL_FAST_MODEL": "muse-ember-1.1",
     "API_TIMEOUT_MS": "3600000"
   }
 }
@@ -61,7 +61,7 @@ Edit `~/.claude/settings.json` (or export as environment variables):
 Codex CLI requires `wire_api = "responses"` in `~/.codex/config.toml`:
 
 ```toml TOML icon="file-code"
-model = "deepseek-v4.1-flash"
+model = "muse-ember-1.1"
 model_provider = "neosantara"
 
 [model_providers.neosantara]
@@ -92,8 +92,8 @@ Create `~/.config/opencode/opencode.json`:
         "apiKey": "{env:NEOSANTARA_API_KEY}"
       },
       "models": {
-        "deepseek-v4.1-flash": {
-          "name": "DeepSeek V4.1 Flash",
+        "muse-ember-1.1": {
+          "name": "Muse Ember 1.1",
           "limit": { "context": 128000, "output": 8192 }
         }
       }
@@ -104,7 +104,7 @@ Create `~/.config/opencode/opencode.json`:
 
 ```bash Terminal icon="terminal"
 export NEOSANTARA_API_KEY="nsk_code_YOUR_KEY"
-opencode run -m neosantara/deepseek-v4.1-flash "Explain this project layout"
+opencode run -m neosantara/muse-ember-1.1 "Explain this project layout"
 ```
 
 ### 4. Kilo Code CLI (`@kilocode/cli`)
@@ -114,7 +114,7 @@ Create `~/.config/kilo/kilo.jsonc`:
 ```json JSON icon="file-code"
 {
   "$schema": "https://app.kilo.ai/config.json",
-  "model": "neosantara/deepseek-v4.1-flash",
+  "model": "neosantara/muse-ember-1.1",
   "provider": {
     "neosantara": {
       "npm": "@ai-sdk/openai-compatible",
@@ -124,8 +124,8 @@ Create `~/.config/kilo/kilo.jsonc`:
         "apiKey": "{env:NEOSANTARA_API_KEY}"
       },
       "models": {
-        "deepseek-v4.1-flash": {
-          "name": "DeepSeek V4.1 Flash",
+        "muse-ember-1.1": {
+          "name": "Muse Ember 1.1",
           "tool_call": true,
           "limit": { "context": 128000, "output": 8192 }
         }
@@ -144,9 +144,9 @@ name: Neosantara Coding Plan
 version: 1.0.0
 schema: v1
 models:
-  - name: DeepSeek V4.1 Flash
+  - name: Muse Ember 1.1
     provider: openai
-    model: deepseek-v4.1-flash
+    model: muse-ember-1.1
     apiBase: https://api.neosantara.xyz/coding/paas/v1
     apiKey: nsk_code_YOUR_KEY
     requestOptions:
@@ -165,7 +165,7 @@ models:
 When using the `openai/` model prefix, Aider sends the default Python SDK `User-Agent` (`OpenAI/Python ...`). Pass `extra_headers` via `.aider.model.settings.yml`:
 
 ```yaml YAML icon="file-code"
-- name: openai/deepseek-v4.1-flash
+- name: openai/muse-ember-1.1
   edit_format: whole
   extra_params:
     extra_headers:
@@ -175,7 +175,7 @@ When using the `openai/` model prefix, Aider sends the default Python SDK `User-
 ```bash Terminal icon="terminal"
 export OPENAI_API_BASE="https://api.neosantara.xyz/coding/paas/v1"
 export OPENAI_API_KEY="nsk_code_YOUR_KEY"
-aider --model openai/deepseek-v4.1-flash --model-settings-file .aider.model.settings.yml
+aider --model openai/muse-ember-1.1 --model-settings-file .aider.model.settings.yml
 ```
 
 ### 7. Cline, Roo Code (VS Code) & Cursor
@@ -184,7 +184,7 @@ Set **API Provider** to `OpenAI Compatible` (Cline / Roo Code) or **Add Custom M
 
 - **Base URL**: `https://api.neosantara.xyz/coding/paas/v1`
 - **API Key**: `nsk_code_YOUR_KEY`
-- **Model ID**: any model allowed on your Coding Plan tier (for example `deepseek-v4.1-flash` or `claude-sonnet-4-6`).
+- **Model ID**: any model allowed on your Coding Plan tier (for example `muse-ember-1.1` or `claude-sonnet-4-6`).
 
 ### 8. Jelma CLI Runner (Automatic)
 

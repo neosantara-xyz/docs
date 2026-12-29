@@ -68,7 +68,7 @@ set_default_openai_api("chat_completions")
 agent = Agent(
     name="ArchitectBot",
     instructions="Jawab pertanyaan teknis infrastruktur secara mendalam.",
-    model="deepseek-v4.1-flash"
+    model="solar-mini-4.5-free"
 )
 
 result = Runner.run_sync(agent, "Bandingkan efisiensi latensi server regional vs global.")
@@ -136,7 +136,7 @@ set_default_openai_api("chat_completions")
 code_specialist = Agent(
     name="CodeSpecialist",
     instructions="Anda spesialis algoritma dan perbaikan kode. Selesaikan masalah kode pengguna secara terperinci.",
-    model="deepseek-v4.1-flash"
+    model="solar-mini-4.5-free"
 )
 
 # Agen triage garis depan (model cepat & responsif)

@@ -47,7 +47,7 @@ print(response.choices[0].message.content)
 import litellm
 
 response = litellm.completion(
-    model="neosantara/deepseek-v4.1-flash",
+    model="neosantara/solar-mini-4.5-free",
     messages=[{"role": "user", "content": "Tuliskan 3 tips optimasi database."}],
     stream=True
 )
@@ -90,7 +90,7 @@ model_list:
 
   - model_name: my-reasoning-model
     litellm_params:
-      model: neosantara/deepseek-v4.1-flash
+      model: neosantara/solar-mini-4.5-free
       api_key: os.environ/NEOSANTARA_API_KEY
 ```
 

@@ -106,7 +106,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[{"role": "user", "content": "Hello world"}]
 )
 # "Route requests using OpenAI SDK compatibility."
@@ -126,8 +126,8 @@ Don't bundle unrelated ideas. If you're explaining streaming, don't also explain
 ✅ | Use Case | Recommended Model | Context Window |
    | :--- | :--- | :--- |
    | Ultra-fast low latency | `gemini-3.8-flash` | 1M tokens |
-   | Deep reasoning & coding | `deepseek-v4.1-flash` | 1M tokens |
-   | Cost-effective general | `gpt-5.4-mini` | 128k tokens |
+   | Deep reasoning & coding | `muse-ember-1.1` | 1M tokens |
+   | Cost-effective general | `solar-mini-4.5-free` | 512K tokens |
 ```
 
 ### 4. Descriptions must be specific
@@ -186,7 +186,7 @@ Analogies and editorializing waste space.
 
 ```
 ❌ "Use a better model for improved results."
-✅ "Use `deepseek-v4.1-flash` for better code generation."
+✅ "Use `solar-mini-4.5-free` for better code generation."
 
 ❌ "You can customize various settings."
 ✅ "Set `temperature=0` to reduce sampling variability."
@@ -276,8 +276,8 @@ Do not translate:
 
 Translate the surrounding explanation:
 
-✅ Set `model="deepseek-v4.1-flash"` to execute reasoning requests.  
-❌ Set `model_name="deepseek-v4.1-flash"` untuk menjalankan penalaran.
+✅ Set `model="solar-mini-4.5-free"` to execute reasoning requests.  
+❌ Set `model_name="solar-mini-4.5-free"` untuk menjalankan penalaran.
 
 ### 15. Explain what things are, not irrelevant trivia or setup omissions
 

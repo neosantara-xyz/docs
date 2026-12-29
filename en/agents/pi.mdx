@@ -38,7 +38,7 @@ Persist settings in `~/.pi/config.json`:
   "provider": "openai",
   "baseURL": "https://api.neosantara.xyz/v1",
   "apiKey": "nsk_your_api_key_here",
-  "model": "deepseek-v4.1-flash"
+  "model": "muse-ember-1.1"
 }
 ```
 
@@ -53,7 +53,7 @@ pi
 Alternatively, override provider and model parameters via CLI flags:
 
 ```bash
-pi --provider openai --model deepseek-v4.1-flash
+pi --provider openai --model muse-ember-1.1
 ```
 
 Example coding prompt:
@@ -68,9 +68,9 @@ Pi inspects the codebase, computes a diff, and prompts for your approval before 
 
 | Use Case | Model Identifier | Context Window | Characteristics |
 | :--- | :--- | :--- | :--- |
-| **Deep Reasoning & Refactoring** | `deepseek-v4.1-flash` | 1M tokens | High syntax precision for TypeScript, Go, Python, and Rust. |
+| **Deep Reasoning & Refactoring** | `muse-ember-1.1` | 1M tokens | High syntax precision for TypeScript, Go, Python, and Rust. |
 | **Rapid Iteration & Scripting** | `gemini-3.8-flash` | 1M tokens | Minimal latency for fast bug fixes and exploratory coding. |
-| **Routine Unit Tests** | `gpt-5.4-mini` | 128k tokens | Token-efficient choice for repetitive scaffolding and test generation. |
+| **Routine Unit Tests** | `solar-mini-4.5-free` | 512k tokens | Token-efficient choice for repetitive scaffolding and test generation. |
 
 ## Terminal Coding Agents Comparison
 

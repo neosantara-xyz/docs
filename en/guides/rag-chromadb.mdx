@@ -60,7 +60,7 @@ results = collection.query(query_texts=[query], n_results=1)
 relevant_context = results["documents"][0][0]
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[
         {"role": "system", "content": f"Answer based strictly on this reference context:\n\n{relevant_context}"},
         {"role": "user", "content": query}
@@ -75,7 +75,7 @@ print(response.choices[0].message.content)
     Specifications for /v1/embeddings parameters and vector formatting.
   </Card>
   <Card title="Model Catalog" icon="list" href="/en/gateway/models">
-    Browse available embedding models including nusa-embedding-0001 and nv-embed-v1.
+    Browse available embedding models including nusa-embedding-0001 and gemini-embedding-001.
   </Card>
 </CardGroup>
 
@@ -107,7 +107,7 @@ print(response.choices[0].message.content)
     )
 
     EMBEDDING_MODEL = "nusa-embedding-0001"
-    CHAT_MODEL = "deepseek-v4.1-flash"
+    CHAT_MODEL = "solar-mini-4.5-free"
 
     class NeosantaraEmbeddingFunction(EmbeddingFunction):
         def __call__(self, input: Documents) -> Embeddings:
@@ -192,7 +192,7 @@ client = OpenAI(
 )
 
 EMBEDDING_MODEL = "nusa-embedding-0001"
-CHAT_MODEL = "deepseek-v4.1-flash"
+CHAT_MODEL = "solar-mini-4.5-free"
 
 class NeosantaraEmbeddingFunction(EmbeddingFunction):
     def __call__(self, input: Documents) -> Embeddings:

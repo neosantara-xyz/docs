@@ -22,7 +22,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="muse-ember-1.1",
     messages=[
         {"role": "user", "content": "Check our staging server health status."}
     ],
@@ -52,7 +52,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="muse-ember-1.1",
     messages=[
         {"role": "user", "content": "Fetch recent bug tickets in the repository."}
     ],
@@ -76,7 +76,7 @@ curl -X POST https://api.neosantara.xyz/v1/chat/completions \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-v4.1-flash",
+    "model": "muse-ember-1.1",
     "messages": [
       {"role": "user", "content": "Check main warehouse inventory."}
     ],

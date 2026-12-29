@@ -30,7 +30,7 @@ class ResearchPaper(BaseModel):
     summary: str = Field(description="Ringkasan 2 kalimat")
 
 completion = client.beta.chat.completions.parse(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[
         {"role": "user", "content": "Ekstrak informasi dari: 'Attention Is All You Need' oleh Vaswani dkk., dipublikasikan tahun 2017."}
     ],
@@ -52,7 +52,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[{"role": "user", "content": "Tampilkan data pengguna fiktif."}],
     response_format={
         "type": "json_schema",
@@ -81,7 +81,7 @@ curl -X POST https://api.neosantara.xyz/v1/chat/completions \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-v4.1-flash",
+    "model": "solar-mini-4.5-free",
     "messages": [{"role": "user", "content": "Data pengguna"}],
     "response_format": {
       "type": "json_schema",
@@ -116,9 +116,8 @@ curl -X POST https://api.neosantara.xyz/v1/chat/completions \
 
 | Model | Dukungan Mode Strict | Jendela Konteks |
 | :--- | :--- | :--- |
-| `deepseek-v4.1-flash` | Ya | 1.000.000 token |
+| `solar-mini-4.5-free` | Ya | 512.000 token |
 | `gemini-3.8-flash` | Ya | 1.000.000 token |
-| `gpt-5.4-mini` | Ya | 128.000 token |
 
 ## Langkah Selanjutnya
 

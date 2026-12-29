@@ -34,7 +34,7 @@ Open [app.neosantara.xyz/cloud/hermes](https://app.neosantara.xyz/cloud/hermes) 
 
 1. **Step 1 (Connect)**: Enter your Bot Token and Telegram Owner ID. The system validates the token against the live Telegram API.
 2. **Step 2 (Configure)**:
-   - **Primary Model**: Select a function-calling model (such as `deepseek-v4.1-flash`).
+   - **Primary Model**: Select a function-calling model (such as `muse-ember-1.1`).
    - **Fallback Model**: Choose an optional secondary model to handle transient upstream limits.
    - **System Prompt**: Define your agent persona and mission boundaries.
    - **Iteration Limits & Timeout**: Configure maximum reasoning steps per turn.
@@ -66,7 +66,7 @@ Point the OpenAI-compatible client to the Neosantara gateway:
 ```bash
 export OPENAI_BASE_URL="https://api.neosantara.xyz/v1"
 export OPENAI_API_KEY="nsk_your_api_key_here"
-export HERMES_MODEL="deepseek-v4.1-flash"
+export HERMES_MODEL="muse-ember-1.1"
 ```
 
 ### 3. Launch the Interactive CLI
@@ -95,9 +95,9 @@ Hermes Agent requires models with native function calling support:
 
 | Model Identifier | Function Calling | Context Window | Recommended Use Case |
 | :--- | :--- | :--- | :--- |
-| `deepseek-v4.1-flash` | Yes (Native) | 1M tokens | Primary choice for deep code analysis, debugging, and multi-step tool execution. |
+| `muse-ember-1.1` | Yes (Native) | 1M tokens | Primary choice for deep code analysis, debugging, and multi-step tool execution. |
 | `gemini-3.8-flash` | Yes (Native) | 1M tokens | Best for low-latency interactive conversations and rapid text parsing. |
-| `gpt-5.4-mini` | Yes (Native) | 128k tokens | Cost-effective option for background scheduled checks and notifications. |
+| `solar-mini-4.5-free` | Yes (Native) | 512k tokens | Cost-effective option for background scheduled checks and notifications. |
 
 ## Next Steps
 

@@ -60,7 +60,7 @@ results = collection.query(query_texts=[query], n_results=1)
 relevant_context = results["documents"][0][0]
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[
         {"role": "system", "content": f"Jawab pertanyaan berdasarkan konteks berikut:\n\n{relevant_context}"},
         {"role": "user", "content": query}
@@ -75,7 +75,7 @@ print(response.choices[0].message.content)
     Spesifikasi parameter endpoint /v1/embeddings dan format output vektor.
   </Card>
   <Card title="Katalog Model Embedding" icon="list" href="/id/gateway/models">
-    Daftar model embedding yang tersedia seperti nusa-embedding-0001 dan nv-embed-v1.
+    Daftar model embedding yang tersedia seperti nusa-embedding-0001 dan gemini-embedding-001.
   </Card>
 </CardGroup>
 
@@ -107,7 +107,7 @@ print(response.choices[0].message.content)
     )
 
     EMBEDDING_MODEL = "nusa-embedding-0001"
-    CHAT_MODEL = "deepseek-v4.1-flash"
+    CHAT_MODEL = "solar-mini-4.5-free"
 
     class NeosantaraEmbeddingFunction(EmbeddingFunction):
         def __call__(self, input: Documents) -> Embeddings:
@@ -195,7 +195,7 @@ client = OpenAI(
 )
 
 EMBEDDING_MODEL = "nusa-embedding-0001"
-CHAT_MODEL = "deepseek-v4.1-flash"
+CHAT_MODEL = "solar-mini-4.5-free"
 
 class NeosantaraEmbeddingFunction(EmbeddingFunction):
     def __call__(self, input: Documents) -> Embeddings:

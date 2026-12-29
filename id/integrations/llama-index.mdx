@@ -34,7 +34,7 @@ from llama_index.llms.openai_like import OpenAILike
 from llama_index.embeddings.openai_like import OpenAILikeEmbedding
 
 Settings.llm = OpenAILike(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     api_key=os.environ["NEOSANTARA_API_KEY"],
     api_base="https://api.neosantara.xyz/v1",
     temperature=0.2,
@@ -43,7 +43,7 @@ Settings.llm = OpenAILike(
 )
 
 Settings.embed_model = OpenAILikeEmbedding(
-    model="text-embedding-3-small",
+    model="nusa-embedding-0001",
     api_key=os.environ["NEOSANTARA_API_KEY"],
     api_base="https://api.neosantara.xyz/v1"
 )
@@ -61,14 +61,14 @@ from llama_index.embeddings.openai_like import OpenAILikeEmbedding
 
 # 1. Konfigurasi provider LLM dan Embedding
 Settings.llm = OpenAILike(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     api_key=os.environ["NEOSANTARA_API_KEY"],
     api_base="https://api.neosantara.xyz/v1",
     is_chat_model=True
 )
 
 Settings.embed_model = OpenAILikeEmbedding(
-    model="text-embedding-3-small",
+    model="nusa-embedding-0001",
     api_key=os.environ["NEOSANTARA_API_KEY"],
     api_base="https://api.neosantara.xyz/v1"
 )
@@ -107,9 +107,9 @@ print()
 
 | Kebutuhan RAG | Model Embedding | Model Generasi (LLM) |
 | :-- | :-- | :-- |
-| **Produksi Standar & Efisien** | `text-embedding-3-small` | `gemini-3.8-flash` |
-| **Sintesis Dokumen Panjang** | `text-embedding-3-small` | `deepseek-v4.1-flash` |
-| **Analisis Regulasi & Kontrak** | `text-embedding-3-large` | `claude-4.5-sonnet` |
+| **Produksi Standar & Efisien** | `nusa-embedding-0001` | `gemini-3.8-flash` |
+| **Sintesis Dokumen Panjang** | `nusa-embedding-0001` | `solar-mini-4.5-free` |
+| **Analisis Regulasi & Kontrak** | `gemini-embedding-001` | `claude-sonnet-4-6` |
 
 ## Langkah Berikutnya
 

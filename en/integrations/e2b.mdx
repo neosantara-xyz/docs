@@ -44,7 +44,7 @@ Select the framework or client SDK you want to use to view the installation comm
     from agno.tools.e2b import E2BTools
 
     agent = Agent(
-        model=Neosantara(id="deepseek-v4.1-flash"),
+        model=Neosantara(id="solar-mini-4.5-free"),
         tools=[E2BTools(timeout=600)],
         markdown=True,
         show_tool_calls=True,
@@ -88,7 +88,7 @@ Select the framework or client SDK you want to use to view the installation comm
     from e2b_code_interpreter import Sandbox
 
     response = completion(
-        model="neosantara/deepseek-v4.1-flash",
+        model="neosantara/solar-mini-4.5-free",
         messages=[
             {"role": "system", "content": "Return only executable Python code without markdown fences."},
             {"role": "user", "content": "Compute square roots for numbers 1 to 5 and print each result."}
@@ -158,7 +158,7 @@ Select the framework or client SDK you want to use to view the installation comm
 
     messages = [{"role": "user", "content": "Calculate the factorial of 8 using Python."}]
     response = client.chat.completions.create(
-        model="deepseek-v4.1-flash",
+        model="solar-mini-4.5-free",
         messages=messages,
         tools=tools,
         tool_choice="auto"
@@ -182,7 +182,7 @@ Select the framework or client SDK you want to use to view the installation comm
         })
         
         final_response = client.chat.completions.create(
-            model="deepseek-v4.1-flash",
+            model="solar-mini-4.5-free",
             messages=messages
         )
         print(final_response.choices[0].message.content)
@@ -217,7 +217,7 @@ Select the framework or client SDK you want to use to view the installation comm
     const messages = [{ role: "user", content: "Calculate the factorial of 8 using Python." }];
 
     const response = await client.chat.completions.create({
-      model: "deepseek-v4.1-flash",
+      model: "solar-mini-4.5-free",
       messages,
       tools,
       tool_choice: "auto",
@@ -241,7 +241,7 @@ Select the framework or client SDK you want to use to view the installation comm
       });
 
       const finalResponse = await client.chat.completions.create({
-        model: "deepseek-v4.1-flash",
+        model: "solar-mini-4.5-free",
         messages,
       });
 
@@ -296,7 +296,7 @@ Select the framework or client SDK you want to use to view the installation comm
     }]
 
     response = client.messages.create(
-        model="claude-3-7-sonnet",
+        model="claude-sonnet-4-6",
         max_tokens=1024,
         tools=tools,
         messages=[{"role": "user", "content": "Compute 2 to the power of 16 in Python."}]
@@ -334,7 +334,7 @@ Select the framework or client SDK you want to use to view the installation comm
     ];
 
     const response = await client.messages.create({
-      model: "claude-3-7-sonnet",
+      model: "claude-sonnet-4-6",
       max_tokens=1024,
       tools,
       messages: [{ role: "user", content: "Compute 2 to the power of 16 in Python." }],

@@ -49,8 +49,8 @@ Edit `~/.claude/settings.json` (atau export sebagai environment variable):
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.neosantara.xyz/coding/paas/anthropic",
     "ANTHROPIC_API_KEY": "nsk_code_KEY_ANDA",
-    "ANTHROPIC_MODEL": "deepseek-v4.1-flash",
-    "ANTHROPIC_SMALL_FAST_MODEL": "deepseek-v4.1-flash",
+    "ANTHROPIC_MODEL": "muse-ember-1.1",
+    "ANTHROPIC_SMALL_FAST_MODEL": "muse-ember-1.1",
     "API_TIMEOUT_MS": "3600000"
   }
 }
@@ -63,7 +63,7 @@ Pastikan variabel `ANTHROPIC_AUTH_TOKEN` atau `ANTHROPIC_BASE_URL` di shell tida
 Codex CLI memerlukan `wire_api = "responses"` pada `~/.codex/config.toml`:
 
 ```toml TOML icon="file-code"
-model = "deepseek-v4.1-flash"
+model = "muse-ember-1.1"
 model_provider = "neosantara"
 
 [model_providers.neosantara]
@@ -96,8 +96,8 @@ Buat konfigurasi di `~/.config/opencode/opencode.json`:
         "apiKey": "{env:NEOSANTARA_API_KEY}"
       },
       "models": {
-        "deepseek-v4.1-flash": {
-          "name": "DeepSeek V4.1 Flash",
+        "muse-ember-1.1": {
+          "name": "Muse Ember 1.1",
           "limit": { "context": 128000, "output": 8192 }
         }
       }
@@ -108,7 +108,7 @@ Buat konfigurasi di `~/.config/opencode/opencode.json`:
 
 ```bash Terminal icon="terminal"
 export NEOSANTARA_API_KEY="nsk_code_KEY_ANDA"
-opencode run -m neosantara/deepseek-v4.1-flash "Jelaskan struktur proyek ini"
+opencode run -m neosantara/muse-ember-1.1 "Jelaskan struktur proyek ini"
 ```
 
 ### 4. Kilo Code CLI (`@kilocode/cli`)
@@ -118,7 +118,7 @@ Buat konfigurasi di `~/.config/kilo/kilo.jsonc`:
 ```json JSON icon="file-code"
 {
   "$schema": "https://app.kilo.ai/config.json",
-  "model": "neosantara/deepseek-v4.1-flash",
+  "model": "neosantara/muse-ember-1.1",
   "provider": {
     "neosantara": {
       "npm": "@ai-sdk/openai-compatible",
@@ -128,8 +128,8 @@ Buat konfigurasi di `~/.config/kilo/kilo.jsonc`:
         "apiKey": "{env:NEOSANTARA_API_KEY}"
       },
       "models": {
-        "deepseek-v4.1-flash": {
-          "name": "DeepSeek V4.1 Flash",
+        "muse-ember-1.1": {
+          "name": "Muse Ember 1.1",
           "tool_call": true,
           "limit": { "context": 128000, "output": 8192 }
         }
@@ -148,9 +148,9 @@ name: Neosantara Coding Plan
 version: 1.0.0
 schema: v1
 models:
-  - name: DeepSeek V4.1 Flash
+  - name: Muse Ember 1.1
     provider: openai
-    model: deepseek-v4.1-flash
+    model: muse-ember-1.1
     apiBase: https://api.neosantara.xyz/coding/paas/v1
     apiKey: nsk_code_KEY_ANDA
     requestOptions:
@@ -169,7 +169,7 @@ models:
 Saat memakai prefix `openai/`, Aider mengirim `User-Agent` default Python SDK (`OpenAI/Python ...`). Tambahkan `extra_headers` di `.aider.model.settings.yml`:
 
 ```yaml YAML icon="file-code"
-- name: openai/deepseek-v4.1-flash
+- name: openai/muse-ember-1.1
   edit_format: whole
   extra_params:
     extra_headers:
@@ -181,7 +181,7 @@ Jalankan Aider dengan menunjuk file settings tersebut:
 ```bash Terminal icon="terminal"
 export OPENAI_API_BASE="https://api.neosantara.xyz/coding/paas/v1"
 export OPENAI_API_KEY="nsk_code_KEY_ANDA"
-aider --model openai/deepseek-v4.1-flash --model-settings-file .aider.model.settings.yml
+aider --model openai/muse-ember-1.1 --model-settings-file .aider.model.settings.yml
 ```
 
 ### 7. Cline, Roo Code (VS Code) & Cursor
@@ -190,7 +190,7 @@ Atur **API Provider** ke `OpenAI Compatible` (Cline / Roo Code) atau **Add Custo
 
 - **Base URL**: `https://api.neosantara.xyz/coding/paas/v1`
 - **API Key**: `nsk_code_KEY_ANDA`
-- **Model ID**: model yang tersedia pada tier Coding Plan Anda (misalnya `deepseek-v4.1-flash` atau `claude-sonnet-4-6`).
+- **Model ID**: model yang tersedia pada tier Coding Plan Anda (misalnya `muse-ember-1.1` atau `claude-sonnet-4-6`).
 
 ### 8. Jelma CLI Runner (Otomatis)
 

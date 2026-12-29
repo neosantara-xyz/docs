@@ -32,7 +32,7 @@ Cara paling praktis menjalankan OpenClaw tanpa mengelola server sendiri adalah m
 
 1. Kunjungi [app.neosantara.xyz/cloud/openclaw](https://app.neosantara.xyz/cloud/openclaw).
 2. Masukkan **Bot Token** dan **Telegram Owner ID**.
-3. Pilih model utama (misalnya `deepseek-v4.1-flash`) dan fallback model opsional.
+3. Pilih model utama (misalnya `muse-ember-1.1`) dan fallback model opsional.
 4. Klik **Deploy Agent**.
 
 Sandbox microVM E2B akan otomatis aktif dalam ~700ms setiap kali menerima pesan dari Telegram, dan melakukan pause otomatis setelah 30 menit idle tanpa biaya komputasi tambahan.
@@ -70,7 +70,7 @@ openclaw onboard --neosantara-api-key "nsk_your_api_key_here"
 Tentukan model yang akan digunakan OpenClaw dengan prefix `neosantara/`:
 
 ```bash
-openclaw model set neosantara/deepseek-v4.1-flash
+openclaw model set neosantara/muse-ember-1.1
 ```
 
 ### 4. Jalankan OpenClaw
@@ -91,9 +91,9 @@ openclaw tui
 
 | Kasus Penggunaan | Model Rujukan | Jendela Konteks | Karakteristik |
 | :--- | :--- | :--- | :--- |
-| **Penalaran & Koding Otonom** | `deepseek-v4.1-flash` | 1.000.000 token | Kemampuan tool calling akurat untuk manipulasi file dan bash. |
+| **Penalaran & Koding Otonom** | `muse-ember-1.1` | 1.000.000 token | Kemampuan tool calling akurat untuk manipulasi file dan bash. |
 | **Kecepatan & Respons Cepat** | `gemini-3.8-flash` | 1.000.000 token | Latensi ultra-rendah untuk balasan chat real-time di Telegram. |
-| **Operasional Hemat Biaya** | `gpt-5.4-mini` | 128.000 token | Efisiensi biaya tinggi untuk rangkuman notifikasi dan percakapan harian. |
+| **Operasional Hemat Biaya** | `solar-mini-4.5-free` | 512.000 token | Efisiensi biaya tinggi untuk rangkuman notifikasi dan percakapan harian. |
 
 ## Contoh Perintah di Telegram / TUI
 

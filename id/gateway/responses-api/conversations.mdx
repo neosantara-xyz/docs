@@ -27,7 +27,7 @@ client = OpenAI(
 
 # Putaran 1: Simpan konteks awal di gateway
 turn1 = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Halo, nama saya Budi dan saya adalah teknisi jaringan di Jakarta.",
     instructions="Jawab dengan ramah dan profesional.",
     store=True
@@ -38,7 +38,7 @@ print(f"Jawaban 1:\n{turn1.output_text}\n")
 
 # Putaran 2: Lanjutkan percakapan dengan mereferensikan ID putaran 1
 turn2 = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Berdasarkan peran dan lokasi saya, sertifikasi apa yang paling tepat saya ambil?",
     previous_response_id=turn1.id,
     store=True
@@ -49,7 +49,7 @@ print(f"Jawaban 2 (Mengingat konteks Budi):\n{turn2.output_text}\n")
 
 # Putaran 3: Melanjutkan rantai percakapan dari putaran 2
 turn3 = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Berapa perkiraan biaya ujian untuk sertifikasi tersebut di Indonesia?",
     previous_response_id=turn2.id,
     store=True
@@ -68,7 +68,7 @@ const client = new OpenAI({
 
 // Putaran 1: Simpan konteks awal
 const turn1 = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Halo, nama saya Budi dan saya adalah teknisi jaringan di Jakarta.",
   store: true,
 });
@@ -77,7 +77,7 @@ console.log("Jawaban 1:", turn1.output_text);
 
 // Putaran 2: Meneruskan previous_response_id
 const turn2 = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Berdasarkan peran saya, apa rekomendasi sertifikasi pertama?",
   previous_response_id: turn1.id,
   store: true,
@@ -87,7 +87,7 @@ console.log("Jawaban 2:", turn2.output_text);
 
 // Putaran 3: Lanjutan rantai
 const turn3 = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Berapa perkiraan biaya ujian untuk sertifikasi tersebut di Indonesia?",
   previous_response_id: turn2.id,
   store: true,

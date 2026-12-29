@@ -23,7 +23,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[{"role": "user", "content": "Jelaskan konsep AI Gateway Indonesia."}]
 )
 print(response.choices[0].message.content)

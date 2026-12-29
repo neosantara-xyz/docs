@@ -20,13 +20,13 @@ related:
 Nama Virtual: my-coder
        │
        ▼
-1. Model Utama: claude-4.5-sonnet
+1. Model Utama: claude-sonnet-4-6
        │ (jika error kapasitas)
        ▼
-2. Model Cadangan: deepseek-v4.1-flash
+2. Model Cadangan: muse-ember-1.1
 ```
 
-1. Anda membuat nama virtual (contoh: `my-coder`) di [Dashboard Coding Plan](https://app.neosantara.xyz/coding-plan) dengan urutan model (contoh: `["claude-4.5-sonnet", "deepseek-v4.1-flash"]`).
+1. Anda membuat nama virtual (contoh: `my-coder`) di [Dashboard Coding Plan](https://app.neosantara.xyz/coding-plan) dengan urutan model (contoh: `["claude-sonnet-4-6", "muse-ember-1.1"]`).
 2. Saat mengirim request dengan `model: "my-coder"` ke endpoint coding, gateway mengeksekusi model pertama.
 3. Jika model pertama gagal karena kapasitas upstream, gateway langsung mencoba model berikutnya dalam rantai.
 
@@ -40,7 +40,7 @@ Nama Virtual: my-coder
 
 ## Aturan Konfigurasi
 
-- Nama virtual tidak boleh bertabrakan dengan ID model riil yang terdaftar di katalog (misalnya tidak boleh dinamai `claude-4.5-sonnet`).
+- Nama virtual tidak boleh bertabrakan dengan ID model riil yang terdaftar di katalog (misalnya tidak boleh dinamai `claude-sonnet-4-6`).
 - Nama virtual bersifat *case-insensitive* dan unik per pengguna.
 - Setiap model dalam rantai harus termasuk model yang diizinkan pada tier Coding Plan Anda (atau terdaftar di pool add-on).
 - Panjang maksimal nama rute adalah 100 karakter (`^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$`).

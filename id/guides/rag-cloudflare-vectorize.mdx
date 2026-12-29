@@ -57,7 +57,7 @@ matched_passage = res["result"]["matches"][0]["metadata"]["text"]
 
 # 3. Grounded generation dengan model chat
 completion = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[
         {"role": "system", "content": f"Jawab berdasarkan data referensi:\n\n{matched_passage}"},
         {"role": "user", "content": query_text}
@@ -184,7 +184,7 @@ print(completion.choices[0].message.content)
 
         # 3. Chat completion
         ans = client.chat.completions.create(
-            model="deepseek-v4.1-flash",
+            model="solar-mini-4.5-free",
             messages=[
                 {"role": "system", "content": "Jawab pertanyaan secara faktual hanya berdasarkan konteks referensi."},
                 {"role": "user", "content": f"Konteks:\n{context}\n\nPertanyaan: {query_text}"}
@@ -246,7 +246,7 @@ def main():
     
     passage = matches[0]["metadata"]["text"]
     response = client.chat.completions.create(
-        model="deepseek-v4.1-flash",
+        model="solar-mini-4.5-free",
         messages=[
             {"role": "system", "content": "Jawab pertanyaan secara ringkas berdasarkan referensi."},
             {"role": "user", "content": f"Referensi:\n{passage}\n\nPertanyaan: {pertanyaan}"}

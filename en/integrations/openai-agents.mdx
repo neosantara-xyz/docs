@@ -68,7 +68,7 @@ set_default_openai_api("chat_completions")
 agent = Agent(
     name="ArchitectBot",
     instructions="Answer technical infrastructure questions with rigorous detail.",
-    model="deepseek-v4.1-flash"
+    model="solar-mini-4.5-free"
 )
 
 result = Runner.run_sync(agent, "Compare local regional latency against global API endpoints.")
@@ -136,7 +136,7 @@ set_default_openai_api("chat_completions")
 code_specialist = Agent(
     name="CodeSpecialist",
     instructions="You specialize in systems debugging and algorithm optimization. Resolve code issues thoroughly.",
-    model="deepseek-v4.1-flash"
+    model="solar-mini-4.5-free"
 )
 
 # Frontline triage agent

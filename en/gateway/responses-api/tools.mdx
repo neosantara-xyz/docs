@@ -27,7 +27,7 @@ client = OpenAI(
 
 # Attach remote MCP servers directly in tools array
 response = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Check priority bug issues in our repository.",
     tools=[
         {
@@ -54,7 +54,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Check warehouse inventory stock for SKU-9821.",
   tools: [
     {
@@ -90,7 +90,7 @@ client = OpenAI(
 
 # Declare custom functions for model evaluation
 response = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="What is the weather in Bandung today?",
     tools=[
         {
@@ -122,7 +122,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "What is the weather in Bandung today?",
   tools: [
     {

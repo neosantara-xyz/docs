@@ -24,7 +24,7 @@ client = OpenAI(
 )
 
 with client.audio.speech.with_streaming_response.create(
-    model="s3-pro-free",
+    model="gemini-3.8-flash-lite-tts",
     voice="alloy",
     input="Pesanan nomor 482 sudah siap dijemput kurir di gerai Kemang. Estimasi tiba lima belas menit lagi.",
     response_format="mp3",
@@ -57,7 +57,7 @@ curl -X POST https://api.neosantara.xyz/v1/audio/speech \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "s3-pro-free",
+    "model": "gemini-3.8-flash-lite-tts",
     "voice": "alloy",
     "input": "Pesanan nomor 482 sudah siap dijemput kurir di gerai Kemang. Estimasi tiba lima belas menit lagi.",
     "response_format": "mp3"
@@ -100,7 +100,7 @@ Neosantara menerjemahkan nilai `voice` sesuai provider model agar kode OpenAI SD
 
 Model Gemini TTS mengirim PCM 24kHz dari upstream. Neosantara mengenkode audio tersebut ke format pilihan Anda: `wav` memakai `wavefile`, `mp3`/`opus`/`flac`/`aac` memakai `ffmpeg`, dan `pcm` dikirim langsung tanpa transcoding.
 
-`s3-pro-free` (`$0`) bisa langsung dipakai di tier Free tanpa deposit. `gemini-3.8-flash-lite-tts` dan `gemini-3.8-flash-tts` memakai harga passthrough upstream tanpa markup dan memerlukan saldo PAYG aktif.
+`s3-pro-free` (`$0`) sedang tidak tersedia untuk sementara. `gemini-3.8-flash-lite-tts` dan `gemini-3.8-flash-tts` memakai harga passthrough upstream tanpa markup dan memerlukan saldo PAYG aktif.
 
 ## Model Text-to-Speech yang tersedia
 

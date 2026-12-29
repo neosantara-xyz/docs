@@ -74,15 +74,15 @@ Panduan ini membantu Anda mengaktifkan Neosantara Coding Plan, membuat coding ke
 
 ### Claude Code
 
-Edit `~/.claude/settings.json` (gunakan model yang masuk tier Anda, misalnya `deepseek-v4.1-flash` yang tersedia di semua tier):
+Edit `~/.claude/settings.json` (gunakan model yang masuk tier Anda, misalnya `muse-ember-1.1` yang tersedia di semua tier):
 
 ```json JSON icon="file-code"
 {
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.neosantara.xyz/coding/paas/anthropic",
     "ANTHROPIC_API_KEY": "nsk_code_KEY_ANDA",
-    "ANTHROPIC_MODEL": "deepseek-v4.1-flash",
-    "ANTHROPIC_SMALL_FAST_MODEL": "deepseek-v4.1-flash",
+    "ANTHROPIC_MODEL": "muse-ember-1.1",
+    "ANTHROPIC_SMALL_FAST_MODEL": "muse-ember-1.1",
     "API_TIMEOUT_MS": "3600000"
   }
 }
@@ -95,7 +95,7 @@ Edit `~/.claude/settings.json` (gunakan model yang masuk tier Anda, misalnya `de
 3. Isi konfigurasi berikut:
    - **Base URL**: `https://api.neosantara.xyz/coding/paas/v1`
    - **API Key**: `nsk_code_KEY_ANDA`
-   - **Model**: `deepseek-v4.1-flash` (atau `claude-sonnet-4-6` di tier Reguler / Eksklusif)
+   - **Model**: `muse-ember-1.1` (atau `claude-sonnet-4-6` di tier Reguler / Eksklusif)
 4. Matikan **Support Images** bila model yang dipilih hanya mendukung teks.
 
 Untuk panduan Codex CLI, OpenCode, Kilo Code, Continue, Aider, dan Cursor, lihat [Integrasi Tool Coding](/id/coding-plan/tool-integration).

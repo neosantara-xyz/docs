@@ -32,7 +32,7 @@ The fastest way to deploy OpenClaw without maintaining server infrastructure is 
 
 1. Navigate to [app.neosantara.xyz/cloud/openclaw](https://app.neosantara.xyz/cloud/openclaw).
 2. Enter your **Bot Token** and **Telegram Owner ID**.
-3. Select a primary model (such as `deepseek-v4.1-flash`) and an optional fallback model.
+3. Select a primary model (such as `muse-ember-1.1`) and an optional fallback model.
 4. Click **Deploy Agent**.
 
 The isolated E2B microVM boots in ~700ms whenever an incoming Telegram message arrives, and automatically pauses after 30 minutes of inactivity with zero compute cost.
@@ -70,7 +70,7 @@ openclaw onboard --neosantara-api-key "nsk_your_api_key_here"
 Set OpenClaw to route through the gateway using the `neosantara/` namespace:
 
 ```bash
-openclaw model set neosantara/deepseek-v4.1-flash
+openclaw model set neosantara/muse-ember-1.1
 ```
 
 ### 4. Run OpenClaw
@@ -91,9 +91,9 @@ openclaw tui
 
 | Use Case | Model Identifier | Context Window | Characteristics |
 | :--- | :--- | :--- | :--- |
-| **Reasoning & Autonomous Coding** | `deepseek-v4.1-flash` | 1M tokens | High tool calling accuracy for complex shell commands and file changes. |
+| **Reasoning & Autonomous Coding** | `muse-ember-1.1` | 1M tokens | High tool calling accuracy for complex shell commands and file changes. |
 | **Low Latency & Fast Turnaround** | `gemini-3.8-flash` | 1M tokens | Minimal response latency suited for interactive Telegram messaging. |
-| **Cost-Sensitive Tasks** | `gpt-5.4-mini` | 128k tokens | Budget-friendly option for routine summaries and daily alerts. |
+| **Cost-Sensitive Tasks** | `solar-mini-4.5-free` | 512k tokens | Budget-friendly option for routine summaries and daily alerts. |
 
 ## Example Command Execution
 

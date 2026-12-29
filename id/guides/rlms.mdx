@@ -20,7 +20,7 @@ Model orkestrator menulis kode Python secara iteratif untuk memfilter, menghitun
 import asyncio
 import dspy
 
-dspy.configure(lm=dspy.LM("neosantara/deepseek-v4.1-flash", cache=False))
+dspy.configure(lm=dspy.LM("neosantara/solar-mini-4.5-free", cache=False))
 sub_worker = dspy.LM("neosantara/gemini-3.8-flash", cache=False)
 
 audit_data = """
@@ -82,7 +82,7 @@ if __name__ == "__main__":
   <Step title="Konfigurasi Dual-Model">
     Gunakan kombinasi dua model untuk mengoptimalkan rasio kapabilitas dan biaya:
 
-    - **Orchestrator (`dspy.configure(lm=...)`)**: Model penalaran tinggi (`neosantara/deepseek-v4.1-flash`) yang merencanakan alur inspeksi, menghasilkan kode Python, dan menyusun jawaban akhir.
+    - **Orchestrator (`dspy.configure(lm=...)`)**: Model penalaran tinggi (`neosantara/solar-mini-4.5-free`) yang merencanakan alur inspeksi, menghasilkan kode Python, dan menyusun jawaban akhir.
     - **Sub-Worker (`sub_lm=...`)**: Model cepat dan efisien (`neosantara/gemini-3.8-flash`) yang dipanggil di dalam sandbox untuk memproses potongan teks via `llm_query()`.
   </Step>
 
@@ -106,7 +106,7 @@ handler = logging.StreamHandler(sys.stdout)
 handler.setFormatter(logging.Formatter("\n%(message)s"))
 logger.addHandler(handler)
 
-orchestrator = dspy.LM("neosantara/deepseek-v4.1-flash")
+orchestrator = dspy.LM("neosantara/solar-mini-4.5-free")
 worker = dspy.LM("neosantara/gemini-3.8-flash")
 dspy.configure(lm=orchestrator)
 

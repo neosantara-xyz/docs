@@ -41,8 +41,8 @@ def clean_spec(spec: dict) -> dict:
     # Normalize code snippet models to flagship listed models
     spec_str = json.dumps(spec, ensure_ascii=False)
     spec_str = spec_str.replace("gemini-3-flash", "gemini-3.8-flash")
-    spec_str = spec_str.replace("claude-4.5-sonnet", "deepseek-v4.1-flash")
-    spec_str = spec_str.replace("claude-sonnet-4-6", "deepseek-v4.1-flash")
+    spec_str = spec_str.replace("claude-4.5-sonnet", "solar-mini-4.5-free")
+    spec_str = spec_str.replace("claude-sonnet-4-6", "solar-mini-4.5-free")
     return json.loads(spec_str)
 
 def find_local_source() -> Path | None:

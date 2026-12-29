@@ -34,7 +34,7 @@ from llama_index.llms.openai_like import OpenAILike
 from llama_index.embeddings.openai_like import OpenAILikeEmbedding
 
 Settings.llm = OpenAILike(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     api_key=os.environ["NEOSANTARA_API_KEY"],
     api_base="https://api.neosantara.xyz/v1",
     temperature=0.2,
@@ -43,7 +43,7 @@ Settings.llm = OpenAILike(
 )
 
 Settings.embed_model = OpenAILikeEmbedding(
-    model="text-embedding-3-small",
+    model="nusa-embedding-0001",
     api_key=os.environ["NEOSANTARA_API_KEY"],
     api_base="https://api.neosantara.xyz/v1"
 )
@@ -61,14 +61,14 @@ from llama_index.embeddings.openai_like import OpenAILikeEmbedding
 
 # 1. Configure generation and embedding models
 Settings.llm = OpenAILike(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     api_key=os.environ["NEOSANTARA_API_KEY"],
     api_base="https://api.neosantara.xyz/v1",
     is_chat_model=True
 )
 
 Settings.embed_model = OpenAILikeEmbedding(
-    model="text-embedding-3-small",
+    model="nusa-embedding-0001",
     api_key=os.environ["NEOSANTARA_API_KEY"],
     api_base="https://api.neosantara.xyz/v1"
 )
@@ -107,9 +107,9 @@ print()
 
 | Workflow | Embedding Model | Generation Model (LLM) |
 | :-- | :-- | :-- |
-| **High Throughput & Low Cost** | `text-embedding-3-small` | `gemini-3.8-flash` |
-| **Deep Synthesis & Long Documents** | `text-embedding-3-small` | `deepseek-v4.1-flash` |
-| **High Precision & Legal Compliance** | `text-embedding-3-large` | `claude-4.5-sonnet` |
+| **High Throughput & Low Cost** | `nusa-embedding-0001` | `gemini-3.8-flash` |
+| **Deep Synthesis & Long Documents** | `nusa-embedding-0001` | `solar-mini-4.5-free` |
+| **High Precision & Legal Compliance** | `gemini-embedding-001` | `claude-sonnet-4-6` |
 
 ## Next Steps
 

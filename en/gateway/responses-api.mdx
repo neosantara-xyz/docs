@@ -23,7 +23,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Analyze the impact of central bank interest rate changes on the property sector in Indonesia.",
     instructions="Provide a data-driven, professional, and concise analysis.",
     store=True
@@ -42,7 +42,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Analyze the impact of central bank interest rate changes on the property sector in Indonesia.",
   instructions: "Provide a data-driven, professional, and concise analysis.",
   store: true,
@@ -58,7 +58,7 @@ console.log("Output:\n", response.output_text);
 
 | Parameter | Type | Required | Description |
 | :-- | :-- | :-- | :-- |
-| `model` | `string` | Yes | Target AI model (e.g. `deepseek-v4.1-flash`). |
+| `model` | `string` | Yes | Target AI model (e.g. `solar-mini-4.5-free`). |
 | `input` | `string \| array` | Yes | Prompt text, message list, or multimodal items. |
 | `instructions` | `string` | No | System prompt guiding model behavior. |
 | `store` | `boolean` | No | If `true`, saves the response state for subsequent continuation. |

@@ -24,7 +24,7 @@ client = OpenAI(
 )
 
 with client.audio.speech.with_streaming_response.create(
-    model="s3-pro-free",
+    model="gemini-3.8-flash-lite-tts",
     voice="alloy",
     input="Order 482 is ready for courier pickup at our Kemang store. Estimated arrival is fifteen minutes.",
     response_format="mp3",
@@ -57,7 +57,7 @@ curl -X POST https://api.neosantara.xyz/v1/audio/speech \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "s3-pro-free",
+    "model": "gemini-3.8-flash-lite-tts",
     "voice": "alloy",
     "input": "Order 482 is ready for courier pickup at our Kemang store. Estimated arrival is fifteen minutes.",
     "response_format": "mp3"
@@ -100,7 +100,7 @@ Neosantara translates `voice` per upstream provider so OpenAI SDK code stays por
 
 Gemini TTS models return 24kHz PCM upstream. Neosantara encodes that audio into your requested format: `wav` with `wavefile`, `mp3`/`opus`/`flac`/`aac` with `ffmpeg`, and raw `pcm` without transcoding.
 
-`s3-pro-free` (`$0`) works on the Free tier without a deposit. `gemini-3.8-flash-lite-tts` and `gemini-3.8-flash-tts` use zero-markup passthrough pricing and require a funded PAYG balance.
+`s3-pro-free` (`$0`) is temporarily unavailable. `gemini-3.8-flash-lite-tts` and `gemini-3.8-flash-tts` use zero-markup passthrough pricing and require a funded PAYG balance.
 
 ## Available Text-to-Speech models
 

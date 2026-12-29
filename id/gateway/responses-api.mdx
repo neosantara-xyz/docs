@@ -23,7 +23,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Analisis dampak perubahan suku bunga acuan terhadap sektor properti di Indonesia.",
     instructions="Berikan analisis berbasis data dengan gaya profesional dan ringkas.",
     store=True
@@ -42,7 +42,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Analisis dampak perubahan suku bunga acuan terhadap sektor properti di Indonesia.",
   instructions: "Berikan analisis berbasis data dengan gaya profesional dan ringkas.",
   store: true,
@@ -58,7 +58,7 @@ console.log("Hasil:\n", response.output_text);
 
 | Parameter | Tipe | Wajib | Keterangan |
 | :-- | :-- | :-- | :-- |
-| `model` | `string` | Ya | Model target komputasi (contoh: `deepseek-v4.1-flash`). |
+| `model` | `string` | Ya | Model target komputasi (contoh: `solar-mini-4.5-free`). |
 | `input` | `string \| array` | Ya | Teks prompt pengguna, pesan, atau item multimodal. |
 | `instructions` | `string` | Tidak | Instruksi sistem (_system prompt_) yang memandu model. |
 | `store` | `boolean` | Tidak | Jika `true`, menyimpan respons di gateway untuk kelanjutan state berikutnya. |

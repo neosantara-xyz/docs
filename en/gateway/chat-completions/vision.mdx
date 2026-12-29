@@ -11,7 +11,7 @@ related:
 
 import ModelsVisionTable from '/snippets/models-vision-table.mdx';
 
-The `/v1/chat/completions` endpoint supports multimodal image input using the standard OpenAI `content` array format.
+The `/v1/chat/completions` endpoint supports multimodal image input using the standard OpenAI `content` array format. The examples below use `muse-ember-1.1`, which requires deposited credits.
 
 <CodeGroup>
 
@@ -25,7 +25,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="muse-ember-1.1",
     messages=[
         {
             "role": "user",
@@ -59,7 +59,7 @@ with open("receipt.jpg", "rb") as image_file:
     encoded_string = base64.b64encode(image_file.read()).decode("utf-8")
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="muse-ember-1.1",
     messages=[
         {
             "role": "user",
@@ -84,7 +84,7 @@ curl -X POST https://api.neosantara.xyz/v1/chat/completions \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-v4.1-flash",
+    "model": "muse-ember-1.1",
     "messages": [
       {
         "role": "user",

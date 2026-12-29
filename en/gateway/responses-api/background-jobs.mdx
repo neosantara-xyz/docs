@@ -26,7 +26,7 @@ client = OpenAI(
 )
 
 job = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Analyze annual financial statements and calculate credit risk exposure.",
     background=True
 )
@@ -44,7 +44,7 @@ const client = new OpenAI({
 });
 
 const job = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Analyze annual financial statements and calculate credit risk exposure.",
   background: true,
 });
@@ -162,7 +162,7 @@ client = OpenAI(
 )
 
 job = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Perform comprehensive security audit on architecture specifications.",
     background=True,
     extra_body={
@@ -182,7 +182,7 @@ const client = new OpenAI({
 });
 
 const job = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Perform comprehensive security audit on architecture specifications.",
   background: true,
   // @ts-expect-error - webhook parameter extension
@@ -213,7 +213,7 @@ Upon reaching a terminal state (`completed` or `failed`), Neosantara dispatches 
   "event": "response.completed",
   "id": "resp_01j7x8...",
   "status": "completed",
-  "model": "deepseek-v4.1-flash",
+  "model": "solar-mini-4.5-free",
   "output_text": "Complete analysis report...",
   "usage": {
     "prompt_tokens": 120,

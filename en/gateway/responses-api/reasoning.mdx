@@ -27,7 +27,7 @@ client = OpenAI(
 
 # Use reasoning parameter directly (or extra_body on older SDK versions)
 response = client.responses.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     input="Prove mathematically why the square root of 2 is irrational.",
     reasoning={
         "effort": "high"
@@ -46,7 +46,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   input: "Prove mathematically why the square root of 2 is irrational.",
   // @ts-expect-error - responses schema extension
   reasoning: {

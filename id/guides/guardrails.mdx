@@ -27,7 +27,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[
         {"role": "user", "content": "Nomor KTP pelanggan adalah 3201234567890001 dan nomor rekening BCA 1234567890."}
     ]
@@ -41,7 +41,7 @@ curl -X POST "https://api.neosantara.xyz/v1/chat/completions" \
   -H "X-Guard: on" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-v4.1-flash",
+    "model": "solar-mini-4.5-free",
     "messages": [
       {"role": "user", "content": "Nomor KTP saya adalah 3201234567890001."}
     ]

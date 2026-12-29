@@ -23,7 +23,7 @@ client = OpenAI(
 )
 
 stream = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[{"role": "user", "content": "Tuliskan panduan arsitektur microservices."}],
     stream=True
 )
@@ -43,7 +43,7 @@ const client = new OpenAI({
 });
 
 const stream = await client.chat.completions.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   messages: [{ role: "user", content: "Jelaskan prinsip SOLID secara ringkas." }],
   stream: true,
 });
@@ -59,7 +59,7 @@ curl -N -X POST https://api.neosantara.xyz/v1/chat/completions \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-v4.1-flash",
+    "model": "solar-mini-4.5-free",
     "messages": [{"role": "user", "content": "Halo"}],
     "stream": true
   }'
@@ -72,7 +72,7 @@ curl -N -X POST https://api.neosantara.xyz/v1/chat/completions \
 Setiap chunk dikirim sebagai event SSE dengan format `data: <JSON>`:
 
 ```json
-data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","created":1741764000,"model":"deepseek-v4.1-flash","choices":[{"index":0,"delta":{"content":"Halo"},"finish_reason":null}]}
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","created":1741764000,"model":"solar-mini-4.5-free","choices":[{"index":0,"delta":{"content":"Halo"},"finish_reason":null}]}
 ```
 
 Ketika generasi token selesai, gateway mengirimkan sinyal penutup:
@@ -87,7 +87,7 @@ Sertakan parameter `stream_options` untuk menerima total token yang digunakan pa
 
 ```python
 stream = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[{"role": "user", "content": "Halo"}],
     stream=True,
     stream_options={"include_usage": True}

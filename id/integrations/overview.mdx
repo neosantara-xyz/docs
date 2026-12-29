@@ -33,7 +33,7 @@ os.environ["NEOSANTARA_API_KEY"] = "nsk_..."
 
 # Panggil model via provider resmi neosantara/
 response = litellm.completion(
-    model="neosantara/deepseek-v4.1-flash",
+    model="neosantara/solar-mini-4.5-free",
     messages=[{"role": "user", "content": "Jelaskan arsitektur agentic loop."}]
 )
 print(response.choices[0].message.content)

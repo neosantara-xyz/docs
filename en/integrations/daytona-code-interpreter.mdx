@@ -45,7 +45,7 @@ Select your preferred framework or SDK:
     from agno.tools.daytona import DaytonaTools
 
     agent = Agent(
-        model=Neosantara(id="deepseek-v4.1-flash"),
+        model=Neosantara(id="solar-mini-4.5-free"),
         tools=[DaytonaTools()],
         markdown=True,
         show_tool_calls=True,
@@ -114,7 +114,7 @@ Select your preferred framework or SDK:
 
     messages = [{"role": "user", "content": "Calculate the factorial of 12 using Python."}]
     response = client.chat.completions.create(
-        model="deepseek-v4.1-flash",
+        model="solar-mini-4.5-free",
         messages=messages,
         tools=tools,
         tool_choice="auto"
@@ -137,7 +137,7 @@ Select your preferred framework or SDK:
         })
 
         final_response = client.chat.completions.create(
-            model="deepseek-v4.1-flash",
+            model="solar-mini-4.5-free",
             messages=messages
         )
         print(final_response.choices[0].message.content)
@@ -177,7 +177,7 @@ Select your preferred framework or SDK:
     const messages = [{ role: "user", content: "Calculate the factorial of 12 using Python." }];
 
     const response = await client.chat.completions.create({
-      model: "deepseek-v4.1-flash",
+      model: "solar-mini-4.5-free",
       messages,
       tools,
       tool_choice: "auto",
@@ -200,7 +200,7 @@ Select your preferred framework or SDK:
       });
 
       const finalResponse = await client.chat.completions.create({
-        model: "deepseek-v4.1-flash",
+        model: "solar-mini-4.5-free",
         messages,
       });
 
@@ -273,7 +273,7 @@ Select your preferred framework or SDK:
     }]
 
     response = client.messages.create(
-        model="claude-3-7-sonnet",
+        model="claude-sonnet-4-6",
         max_tokens=1024,
         tools=tools,
         messages=[{"role": "user", "content": "Calculate 2 to the power of 20 using Python."}]
@@ -314,7 +314,7 @@ Select your preferred framework or SDK:
     ];
 
     const response = await client.messages.create({
-      model: "claude-3-7-sonnet",
+      model: "claude-sonnet-4-6",
       max_tokens: 1024,
       tools,
       messages: [{ role: "user", content: "Calculate 2 to the power of 20 using Python." }],

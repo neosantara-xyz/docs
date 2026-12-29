@@ -83,7 +83,7 @@ const neosantara = createOpenAICompatible({
 });
 
 const result = streamText({
-  model: neosantara('deepseek-v4.1-flash'),
+  model: neosantara('solar-mini-4.5-free'),
   prompt: 'Tuliskan 3 prinsip clean architecture pada backend TypeScript.',
 });
 
@@ -113,7 +113,7 @@ export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = streamText({
-    model: neosantara('deepseek-v4.1-flash'),
+    model: neosantara('solar-mini-4.5-free'),
     messages,
   });
 

@@ -23,7 +23,7 @@ client = OpenAI(
 )
 
 stream = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[{"role": "user", "content": "Outline a microservices architecture guide."}],
     stream=True
 )
@@ -43,7 +43,7 @@ const client = new OpenAI({
 });
 
 const stream = await client.chat.completions.create({
-  model: "deepseek-v4.1-flash",
+  model: "solar-mini-4.5-free",
   messages: [{ role: "user", content: "Explain SOLID principles concisely." }],
   stream: true,
 });
@@ -59,7 +59,7 @@ curl -N -X POST https://api.neosantara.xyz/v1/chat/completions \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-v4.1-flash",
+    "model": "solar-mini-4.5-free",
     "messages": [{"role": "user", "content": "Hello"}],
     "stream": true
   }'
@@ -72,7 +72,7 @@ curl -N -X POST https://api.neosantara.xyz/v1/chat/completions \
 Each chunk arrives as an SSE event in `data: <JSON>` format:
 
 ```json
-data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","created":1741764000,"model":"deepseek-v4.1-flash","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
+data: {"id":"chatcmpl-abc","object":"chat.completion.chunk","created":1741764000,"model":"solar-mini-4.5-free","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
 ```
 
 When generation finishes, the gateway transmits the standard completion signal:
@@ -87,7 +87,7 @@ Pass `stream_options` to receive the final token accounting block in the trailin
 
 ```python
 stream = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[{"role": "user", "content": "Hello"}],
     stream=True,
     stream_options={"include_usage": True}

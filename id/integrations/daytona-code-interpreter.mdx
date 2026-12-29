@@ -45,7 +45,7 @@ Pilih framework atau SDK yang ingin digunakan:
     from agno.tools.daytona import DaytonaTools
 
     agent = Agent(
-        model=Neosantara(id="deepseek-v4.1-flash"),
+        model=Neosantara(id="solar-mini-4.5-free"),
         tools=[DaytonaTools()],
         markdown=True,
         show_tool_calls=True,
@@ -114,7 +114,7 @@ Pilih framework atau SDK yang ingin digunakan:
 
     messages = [{"role": "user", "content": "Hitung faktorial dari 12 menggunakan Python."}]
     response = client.chat.completions.create(
-        model="deepseek-v4.1-flash",
+        model="solar-mini-4.5-free",
         messages=messages,
         tools=tools,
         tool_choice="auto"
@@ -137,7 +137,7 @@ Pilih framework atau SDK yang ingin digunakan:
         })
 
         final_response = client.chat.completions.create(
-            model="deepseek-v4.1-flash",
+            model="solar-mini-4.5-free",
             messages=messages
         )
         print(final_response.choices[0].message.content)
@@ -177,7 +177,7 @@ Pilih framework atau SDK yang ingin digunakan:
     const messages = [{ role: "user", content: "Hitung faktorial dari 12 menggunakan Python." }];
 
     const response = await client.chat.completions.create({
-      model: "deepseek-v4.1-flash",
+      model: "solar-mini-4.5-free",
       messages,
       tools,
       tool_choice: "auto",
@@ -200,7 +200,7 @@ Pilih framework atau SDK yang ingin digunakan:
       });
 
       const finalResponse = await client.chat.completions.create({
-        model: "deepseek-v4.1-flash",
+        model: "solar-mini-4.5-free",
         messages,
       });
 
@@ -273,7 +273,7 @@ Pilih framework atau SDK yang ingin digunakan:
     }]
 
     response = client.messages.create(
-        model="claude-3-7-sonnet",
+        model="claude-sonnet-4-6",
         max_tokens=1024,
         tools=tools,
         messages=[{"role": "user", "content": "Hitung 2 pangkat 20 menggunakan Python."}]
@@ -314,7 +314,7 @@ Pilih framework atau SDK yang ingin digunakan:
     ];
 
     const response = await client.messages.create({
-      model: "claude-3-7-sonnet",
+      model: "claude-sonnet-4-6",
       max_tokens: 1024,
       tools,
       messages: [{ role: "user", content: "Hitung 2 pangkat 20 menggunakan Python." }],

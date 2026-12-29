@@ -34,7 +34,7 @@ Buka [app.neosantara.xyz/cloud/hermes](https://app.neosantara.xyz/cloud/hermes) 
 
 1. **Tahap 1 (Koneksi Bot)**: Masukkan Bot Token dan Telegram Owner ID. Sistem akan memverifikasi identitas bot langsung ke API Telegram.
 2. **Tahap 2 (Konfigurasi Model & Sistem)**:
-   - **Model Utama**: Pilih model yang mendukung function calling (misalnya `deepseek-v4.1-flash`).
+   - **Model Utama**: Pilih model yang mendukung function calling (misalnya `muse-ember-1.1`).
    - **Model Fallback**: Pilih model cadangan untuk mitigasi otomatis jika provider utama mengalami limit.
    - **System Prompt**: Atur instruksi sistem dan kepribadian agen.
    - **Batas Iterasi & Timeout**: Tentukan batas langkah reasoning per giliran.
@@ -66,7 +66,7 @@ Arahkan client OpenAI-compatible Hermes ke gateway Neosantara:
 ```bash
 export OPENAI_BASE_URL="https://api.neosantara.xyz/v1"
 export OPENAI_API_KEY="nsk_your_api_key_here"
-export HERMES_MODEL="deepseek-v4.1-flash"
+export HERMES_MODEL="muse-ember-1.1"
 ```
 
 ### 3. Jalankan Terminal Interaktif
@@ -95,9 +95,9 @@ Hermes Agent membutuhkan model yang mendukung *function calling* untuk mengeksek
 
 | Model | Dukungan Tools | Jendela Konteks | Rekomendasi Penggunaan |
 | :--- | :--- | :--- | :--- |
-| `deepseek-v4.1-flash` | Ya (Native) | 1.000.000 token | Model utama untuk analisis kode, pemecahan masalah rumit, dan eksekusi tool multi-langkah. |
+| `muse-ember-1.1` | Ya (Native) | 1.000.000 token | Model utama untuk analisis kode, pemecahan masalah rumit, dan eksekusi tool multi-langkah. |
 | `gemini-3.8-flash` | Ya (Native) | 1.000.000 token | Ideal untuk interaksi cepat, latensi ultra-rendah, dan ringkasan percakapan. |
-| `gpt-5.4-mini` | Ya (Native) | 128.000 token | Pilihan efisien untuk tugas pemantauan terjadwal dan notifikasi harian. |
+| `solar-mini-4.5-free` | Ya (Native) | 512.000 token | Pilihan efisien untuk tugas pemantauan terjadwal dan notifikasi harian. |
 
 ## Langkah Berikutnya
 

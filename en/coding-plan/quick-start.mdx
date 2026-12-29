@@ -74,15 +74,15 @@ This guide covers activating the Neosantara Coding Plan, generating a coding key
 
 ### Claude Code
 
-Edit `~/.claude/settings.json` (choose a model permitted in your tier, such as `deepseek-v4.1-flash`, which works across Hemat, Reguler, and Eksklusif):
+Edit `~/.claude/settings.json` (choose a model permitted in your tier, such as `muse-ember-1.1`, which works across Hemat, Reguler, and Eksklusif):
 
 ```json JSON icon="file-code"
 {
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.neosantara.xyz/coding/paas/anthropic",
     "ANTHROPIC_API_KEY": "nsk_code_YOUR_KEY",
-    "ANTHROPIC_MODEL": "deepseek-v4.1-flash",
-    "ANTHROPIC_SMALL_FAST_MODEL": "deepseek-v4.1-flash",
+    "ANTHROPIC_MODEL": "muse-ember-1.1",
+    "ANTHROPIC_SMALL_FAST_MODEL": "muse-ember-1.1",
     "API_TIMEOUT_MS": "3600000"
   }
 }
@@ -95,7 +95,7 @@ Edit `~/.claude/settings.json` (choose a model permitted in your tier, such as `
 3. Configure the following fields:
    - **Base URL**: `https://api.neosantara.xyz/coding/paas/v1`
    - **API Key**: `nsk_code_YOUR_KEY`
-   - **Model**: `deepseek-v4.1-flash` (or `claude-sonnet-4-6` on Reguler / Eksklusif)
+   - **Model**: `muse-ember-1.1` (or `claude-sonnet-4-6` on Reguler / Eksklusif)
 4. Disable **Support Images** when using text-only models.
 
 For Codex CLI, OpenCode, Kilo Code, Continue, Aider, and Cursor configs, see [Tool Integration](/en/coding-plan/tool-integration).

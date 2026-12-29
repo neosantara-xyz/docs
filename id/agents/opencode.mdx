@@ -17,7 +17,7 @@ Cara tercepat untuk menghubungkan OpenCode adalah mengekspor kredensial gateway 
 ```bash
 export OPENAI_BASE_URL="https://api.neosantara.xyz/v1"
 export OPENAI_API_KEY="nsk_your_api_key_here"
-export OPENAI_MODEL="deepseek-v4.1-flash"
+export OPENAI_MODEL="muse-ember-1.1"
 ```
 
 ## Konfigurasi File Proyek
@@ -29,7 +29,7 @@ Buat atau perbarui file konfigurasi OpenCode (`opencode.json` di direktori proye
   "provider": "openai",
   "baseURL": "https://api.neosantara.xyz/v1",
   "apiKey": "nsk_your_api_key_here",
-  "model": "deepseek-v4.1-flash",
+  "model": "muse-ember-1.1",
   "temperature": 0.2
 }
 ```
@@ -38,9 +38,9 @@ Buat atau perbarui file konfigurasi OpenCode (`opencode.json` di direktori proye
 
 | Kasus Penggunaan | Model Rujukan | Jendela Konteks |
 | :--- | :--- | :--- |
-| **Penalaran & Koding Mendalam** | `deepseek-v4.1-flash` | 1.000.000 token |
+| **Penalaran & Koding Mendalam** | `muse-ember-1.1` | 1.000.000 token |
 | **Iterasi Cepat & Latensi Rendah** | `gemini-3.8-flash` | 1.000.000 token |
-| **Tugas Ringan & Efisiensi Biaya** | `gpt-5.4-mini` | 128.000 token |
+| **Tugas Ringan & Efisiensi Biaya** | `solar-mini-4.5-free` | 512.000 token |
 
 ## Menjalankan OpenCode
 

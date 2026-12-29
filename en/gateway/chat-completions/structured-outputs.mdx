@@ -30,7 +30,7 @@ class ResearchPaper(BaseModel):
     summary: str = Field(description="Two-sentence summary")
 
 completion = client.beta.chat.completions.parse(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[
         {"role": "user", "content": "Extract data from: 'Attention Is All You Need' by Vaswani et al., published in 2017."}
     ],
@@ -52,7 +52,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="deepseek-v4.1-flash",
+    model="solar-mini-4.5-free",
     messages=[{"role": "user", "content": "Return sample user details."}],
     response_format={
         "type": "json_schema",
@@ -81,7 +81,7 @@ curl -X POST https://api.neosantara.xyz/v1/chat/completions \
   -H "Authorization: Bearer $NEOSANTARA_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-v4.1-flash",
+    "model": "solar-mini-4.5-free",
     "messages": [{"role": "user", "content": "User sample"}],
     "response_format": {
       "type": "json_schema",
@@ -116,9 +116,8 @@ curl -X POST https://api.neosantara.xyz/v1/chat/completions \
 
 | Model | Strict Mode Support | Context Window |
 | :--- | :--- | :--- |
-| `deepseek-v4.1-flash` | Yes | 1,000,000 tokens |
+| `solar-mini-4.5-free` | Yes | 512,000 tokens |
 | `gemini-3.8-flash` | Yes | 1,000,000 tokens |
-| `gpt-5.4-mini` | Yes | 128,000 tokens |
 
 ## Next Steps
 
