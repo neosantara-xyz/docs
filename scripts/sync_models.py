@@ -403,11 +403,13 @@ def main():
         print("Error: Could not retrieve models from either API or local catalog.")
         sys.exit(1)
 
-    # 2. Filter active, non-deprecated, listed models
+    # 2. Filter active, non-deprecated, listed models that can answer
     active_models = [
         m for m in raw_models
         if (args.include_deprecated or not m.get("deprecated", False))
         and (m.get("listed") is not False)
+        # The gateway refuses these, so nobody should copy their ID from the docs.
+        and (m.get("availability") or {}).get("status") != "unavailable"
     ]
 
     print(f"Loaded {len(active_models)} active non-deprecated listed models.")
