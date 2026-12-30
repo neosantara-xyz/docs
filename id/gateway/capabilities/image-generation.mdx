@@ -95,7 +95,7 @@ Lihat kontrak respons lengkap di [Referensi API `POST /v1/images/generations`](/
 | Parameter | Tipe | Wajib | Keterangan |
 | :-- | :-- | :-- | :-- |
 | `prompt` | `string` | Ya | Deskripsi teks visual gambar yang ingin dibuat. |
-| `model` | `string` | Ya | ID model (contoh: `muse-image-1.0`, `gemini-3.1-flash-image`, `agnes-image-2.5-flash`). |
+| `model` | `string` | Ya | ID model (contoh: `muse-image-1.0`, `flux-2-klein-4b`, `gemini-3.1-flash-image`, `agnes-image-2.5-flash`). |
 | `size` | `string` | Opsional | Dimensi gambar (contoh: `1024x1024`, `512x512`). Default `1024x1024`. |
 | `n` | `integer` | Opsional | Jumlah variasi gambar yang dihasilkan (1 sampai 4). Default `1`. |
 | `response_format` | `string` | Opsional | Format output: `"url"` (link sementara 5 menit) atau `"b64_json"` (raw base64 standar OpenAI SDK). Default `"url"`. |
@@ -110,7 +110,7 @@ Biaya dihitung per gambar yang berhasil dikirim (per-image pricing) dan dipotong
 
 ## Galeri hasil gambar
 
-Beberapa contoh output arsip dari Neosantara API (untuk integrasi baru, gunakan model aktif seperti `muse-image-1.0` atau `gemini-3.1-flash-image`):
+Beberapa contoh output arsip dari Neosantara API (untuk integrasi baru, gunakan model aktif seperti `muse-image-1.0` atau `flux-2-klein-4b`):
 
 ### Generasi cepat (arsip)
 Model arsip: `imagen-4.0-fast` (deprecated — gunakan `muse-image-1.0` atau `gemini-3.1-flash-image`)
@@ -119,8 +119,8 @@ Model arsip: `imagen-4.0-fast` (deprecated — gunakan `muse-image-1.0` atau `ge
   <img src="/images/showcase-imagen.png" alt="Hasil generasi gambar Imagen 4.0 Fast" />
 </Frame>
 
-### Artistik dan fantasi
-**Model**: `sdxl-lightning`
+### Artistik dan fantasi (arsip)
+Model arsip: `sdxl-lightning` (sudah tidak tersedia — gunakan `flux-2-klein-4b`)
 
 <Frame caption="Prompt: 'Candi megah di atas awan, pencahayaan etereal, gaya seni fantasi, resolusi tinggi.'">
   <img src="/images/showcase-artistic.png" alt="Hasil generasi gambar artistik SDXL Lightning" />
@@ -133,8 +133,8 @@ Model arsip: `titan-image-g1` (deprecated — gunakan `muse-image-1.0`)
   <img src="/images/showcase-titan-base.png" alt="Hasil fotografi realistis Titan Image G1" />
 </Frame>
 
-### Transformasi gambar (image-to-image)
-**Model**: `stable-diffusion-v1-5-img2img`
+### Transformasi gambar (arsip)
+Model arsip: `stable-diffusion-v1-5-img2img` (sudah tidak tersedia — gunakan [`POST /v1/images/edits`](/api-reference/images/create-image-edit) dengan `muse-image-1.0`)
 
 Mengubah gambar referensi ke gaya visual baru dengan tetap mempertahankan komposisi dasarnya.
 

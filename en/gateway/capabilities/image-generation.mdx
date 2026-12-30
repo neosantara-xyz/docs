@@ -95,7 +95,7 @@ See the full response schema in the [`POST /v1/images/generations` API Reference
 | Parameter | Type | Required | Description |
 | :-- | :-- | :-- | :-- |
 | `prompt` | `string` | Yes | Visual description of the desired image. |
-| `model` | `string` | Yes | Model identifier (e.g., `muse-image-1.0`, `gemini-3.1-flash-image`, `agnes-image-2.5-flash`). |
+| `model` | `string` | Yes | Model identifier (e.g., `muse-image-1.0`, `flux-2-klein-4b`, `gemini-3.1-flash-image`, `agnes-image-2.5-flash`). |
 | `size` | `string` | Optional | Output resolution (`1024x1024`, `512x512`). Default `1024x1024`. |
 | `n` | `integer` | Optional | Number of image variations to generate (1 to 4). Default `1`. |
 | `response_format` | `string` | Optional | Output format: `"url"` (ephemeral 5-minute link) or `"b64_json"` (raw base64 per OpenAI SDK spec). Default `"url"`. |
@@ -110,7 +110,7 @@ Billing is per delivered image (per-image pricing) and deducted from your Rupiah
 
 ## Output gallery
 
-Archived visual samples from the Neosantara API (for new integrations, use active models such as `muse-image-1.0` or `gemini-3.1-flash-image`):
+Archived visual samples from the Neosantara API (for new integrations, use active models such as `muse-image-1.0` or `flux-2-klein-4b`):
 
 ### Fast inference (archived)
 Archived model: `imagen-4.0-fast` (deprecated — use `muse-image-1.0` or `gemini-3.1-flash-image`)
@@ -119,8 +119,8 @@ Archived model: `imagen-4.0-fast` (deprecated — use `muse-image-1.0` or `gemin
   <img src="/images/showcase-imagen.png" alt="Imagen 4.0 Fast output showcase" />
 </Frame>
 
-### Artistic and fantasy
-**Model**: `sdxl-lightning`
+### Artistic and fantasy (archived)
+Archived model: `sdxl-lightning` (no longer available — use `flux-2-klein-4b`)
 
 <Frame caption="Prompt: 'A majestic Indonesian temple in the clouds, ethereal lighting, high fantasy art style, 8k.'">
   <img src="/images/showcase-artistic.png" alt="Artistic fantasy output showcase" />
@@ -133,8 +133,8 @@ Archived model: `titan-image-g1` (deprecated — use `muse-image-1.0`)
   <img src="/images/showcase-titan-base.png" alt="Realistic photography output showcase" />
 </Frame>
 
-### Image-to-image transformation
-**Model**: `stable-diffusion-v1-5-img2img`
+### Image-to-image transformation (archived)
+Archived model: `stable-diffusion-v1-5-img2img` (no longer available — use [`POST /v1/images/edits`](/api-reference/images/create-image-edit) with `muse-image-1.0`)
 
 Transform existing images into new visual styles while preserving original structural composition.
 

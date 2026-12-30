@@ -135,6 +135,8 @@ def resolve_public_owner(m_id, owned_by=""):
         return "Pollinations AI"
     if "titan" in m_id_lower or "nova" in m_id_lower or "luma" in m_id_lower or "bedrock" in owned_lower:
         return "Amazon"
+    if "flux" in m_id_lower:
+        return "Black Forest Labs"
     if "stable-diffusion" in m_id_lower or "sdxl" in m_id_lower:
         return "Stability AI"
     if "laguna" in m_id_lower or "poolside" in m_id_lower:
