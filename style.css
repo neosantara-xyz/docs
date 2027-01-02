@@ -34,3 +34,45 @@ button > div:has(> span.sr-only)::after {
   -webkit-mask-size: contain;
   mask-size: contain;
 }
+
+/* Square corners, like the dashboard and the landing page (0.375rem there) */
+.rounded-2xl {
+  border-radius: 0.5rem !important;
+}
+
+.rounded-xl {
+  border-radius: 0.375rem !important;
+}
+
+.rounded-l-xl {
+  border-top-left-radius: 0.375rem !important;
+  border-bottom-left-radius: 0.375rem !important;
+}
+
+.rounded-r-xl {
+  border-top-right-radius: 0.375rem !important;
+  border-bottom-right-radius: 0.375rem !important;
+}
+
+/* Mintlify gives every table column the same minimum width, which leaves
+   little room for descriptions. On a phone the table still scrolls sideways. */
+@media (min-width: 1024px) {
+  #content table :is(th, td) {
+    min-width: 0 !important;
+  }
+
+  /* Keep short values such as `string` in one piece */
+  #content table code {
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  /* Long addresses in the last column may break, so the table fits the page */
+  #content table td:last-child code {
+    overflow-wrap: anywhere;
+  }
+
+  #content table td:first-child code {
+    white-space: nowrap;
+  }
+}

@@ -1,18 +1,26 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "willow",
+  "theme": "mint",
   "name": "Neosantara Docs",
   "colors": {
-    "primary": "#D97706",
-    "light": "#F59E0B",
-    "dark": "#A34700"
+    "primary": "#C25E00",
+    "light": "#FF8800",
+    "dark": "#C25E00"
+  },
+  "fonts": {
+    "heading": {
+      "family": "IBM Plex Sans",
+      "weight": 600
+    },
+    "body": {
+      "family": "IBM Plex Sans"
+    }
   },
   "background": {
     "color": {
       "light": "#FFFFFF",
-      "dark": "#111113"
-    },
-    "decoration": "grid"
+      "dark": "#0D0D0D"
+    }
   },
   "icons": {
     "library": "lucide"
@@ -55,7 +63,9 @@
     },
     "examples": {
       "languages": [
-        ""
+        "curl",
+        "python",
+        "javascript"
       ],
       "prefill": true
     }
@@ -106,6 +116,14 @@
       {
         "language": "id",
         "default": true,
+        "banner": {
+          "content": "VPS hanya Rp 20.000, pas untuk kebutuhan server Anda. [Ambil di sini](https://bihost.id/?utm_source=neosantara_docs&utm_campaign=banner-sale&utm_content=banner-docs)",
+          "dismissible": false,
+          "color": {
+            "light": "#000000",
+            "dark": "#1F1F1F"
+          }
+        },
         "tabs": [
           {
             "tab": "Gateway & Kapabilitas",
@@ -447,7 +465,7 @@
           },
           {
             "tab": "FAQ",
-            "icon": "badge-help",
+            "icon": "circle-question-mark",
             "groups": [
               {
                 "group": "FAQ",
@@ -801,7 +819,7 @@
           },
           {
             "tab": "FAQ",
-            "icon": "badge-help",
+            "icon": "circle-question-mark",
             "groups": [
               {
                 "group": "FAQ",
@@ -3850,7 +3868,7 @@
     "dismissible": false,
     "color": {
       "light": "#000000",
-      "dark": "#F1520C"
+      "dark": "#1F1F1F"
     }
   },
   "interaction": {
@@ -3859,8 +3877,8 @@
   "styling": {
     "codeblocks": {
       "theme": {
-        "light": "catppuccin-latte",
-        "dark": "ayu-dark"
+        "light": "github-light-default",
+        "dark": "vesper"
       }
     }
   },
